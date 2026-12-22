@@ -13,17 +13,17 @@ The proof compares the distributions of random regular graphs at successive degr
 
 **Theorem 1.2** gives a uniform bound on the relative variance. Let $H$ count the Hamilton cycles of $G_{n,r}$ and put $p=r/(n-1)$ and $q=1-p$. For some absolute constant $r_0$, uniformly for $nr$ even and $\min(r,n-1-r)\ge r_0$,
 
-$$
-\frac{\operatorname{Var}H}{(\mathbb{E}H)^2}
+```math
+\frac{\mathrm{Var}\,H}{(\mathbb{E}H)^2}
 =O\left((npq)^{-3}\right).
-$$
+```
 
 When $r\to\infty$ and $r=o(n)$, we obtain the asymptotic formula
 
-$$
-\frac{\operatorname{Var}H}{(\mathbb{E}H)^2}
+```math
+\frac{\mathrm{Var}\,H}{(\mathbb{E}H)^2}
 \sim \frac{2}{3r^3}.
-$$
+```
 
 The resulting errors in the deletion argument are summable.
 
@@ -31,20 +31,19 @@ The resulting errors in the deletion argument are summable.
 
 **Theorem 1.5** establishes the growing sublinear case of Gao's conjecture on the asymptotic normality of the number of Hamilton cycles. Suppose that $nr$ is even, $r\to\infty$ and $r=o(n)$. Let $X$ count the triangles of $G_{n,r}$. Then
 
-$$
-\frac{H-\mathbb{E}H}{\sqrt{\operatorname{Var}H}}
-+
-\frac{X-\mathbb{E}X}{\sqrt{\operatorname{Var}X}}
+```math
+\frac{H-\mathbb{E}H}{\sqrt{\mathrm{Var}\,H}} +
+\frac{X-\mathbb{E}X}{\sqrt{\mathrm{Var}\,X}}
 \longrightarrow 0
 \quad\text{in }L^2,
-$$
+```
 
 and
 
-$$
-\frac{H-\mathbb{E}H}{\sqrt{\operatorname{Var}H}}
+```math
+\frac{H-\mathbb{E}H}{\sqrt{\mathrm{Var}\,H}}
 \xrightarrow{d}N(0,1).
-$$
+```
 
 Thus the correlation between the numbers of Hamilton cycles and triangles tends to $-1$.
 
