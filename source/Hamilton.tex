@@ -1,0 +1,2781 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[textwidth=454pt,top=22mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{microtype,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{24,66,99}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-5.5ex \@plus -1ex \@minus -.5ex}{2.15ex \@plus .3ex}%
+  {\normalfont\Large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-4.25ex \@plus -.8ex \@minus -.3ex}{1.65ex \@plus .2ex}%
+  {\normalfont\large\bfseries}}
+\makeatother
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Hamilton decompositions of random regular graphs},pdfauthor={Hongyi Lyu},pdfsubject={Random regular graphs of growing sublinear degree}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\Sh}{\mathrm{S}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.4em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\title{Hamilton decompositions of random regular graphs}
+\author{Hongyi Lyu\thanks{%
+    I made extensive use of AI tools, including ChatGPT and OpenAI Codex, in this research. They contributed to mathematical exploration, the development of ideas and proofs, and the preparation and revision of the manuscript. I take responsibility for the content of this paper.}\\
+    School of Mathematics\\
+    Monash University\\
+    Clayton VIC 3800\\
+    Australia\\
+    {\normalsize\hypersetup{urlcolor=black}\href{mailto:hongyi.lyu1@monash.edu}{hongyi.lyu1@monash.edu}}}
+\date{}
+
+\makeatletter
+\renewcommand{\@maketitle}{%
+    \begingroup
+    \centering
+    {\huge\@title\par}
+    \vspace{1.05em}
+    {\Large\renewcommand{\arraystretch}{0.92}\begin{tabular}[t]{@{}c@{}}\@author\end{tabular}\par}
+    \endgroup
+    \vspace{0.65em}}
+\makeatother
+
+\begin{document}
+\maketitle
+\addtolength{\abovedisplayskip}{-0.75pt}
+\addtolength{\belowdisplayskip}{-0.75pt}
+\begin{abstract}
+    Let $G$ be a uniformly random simple $d$-regular graph on $[n]$, where $nd$ is even, $d \to \infty$ and $d=o(n)$. We prove a conjecture of K\"uhn and Osthus that with high probability $G$ decomposes into $\lfloor d/2 \rfloor$ Hamilton cycles and, for odd $d$, a perfect matching. We choose uniformly a pair consisting of a $d$-regular graph and a Hamilton cycle in it. On deleting the cycle, each remainder occurs with probability proportional to the number of Hamilton cycles in its complement. In uniform random regular graphs of degrees $d$ and $n+1-d$, the relative variance of the number of Hamilton cycles is $O(d^{-3})$. Thus the errors in comparing successive degrees $d$ and $d-2$ are summable. Together with earlier results for fixed and large degrees, this gives a Hamilton decomposition with high probability for every sequence $3 \le d \le n-1$ with $nd$ even.
+
+    For the number $H$ of Hamilton cycles in the $d$-regular graph $G$, we have $\Var H/(\E H)^2 \sim 2/(3d^3)$ when $d \to \infty$ and $d=o(n)$. Also $H$ is asymptotically normal and its correlation with the number of triangles tends to $-1$.
+\end{abstract}
+
+\section{Introduction}
+
+Let $G_{n,d}$ be a uniformly random simple $d$-regular graph on $[n]=\{1,\ldots,n\}$. We always assume that $nd$ is even and $0 \le d \le n-1$. A \textbf{Hamilton decomposition} of a $d$-regular graph is a partition of its edges into $\lfloor d/2 \rfloor$ Hamilton cycles and, for odd $d$, a perfect matching. An event holds \textbf{with high probability} if its probability tends to one as $n \to \infty$.
+
+For fixed $d \ge 3$, $G_{n,d}$ has a Hamilton decomposition with high probability. Kim and Wormald~\cite[Corollary~2]{KW} proved this for even $d$. As they explain at the end of the proof, the odd case follows from earlier contiguity results. Greenhill, Janson, Kim and Wormald~\cite[Corollary~1.4]{GJKW} give a common formulation. Take $\lfloor d/2 \rfloor$ independent uniform Hamilton cycles and, for odd $d$, an independent uniform perfect matching. Conditional on edge-disjointness, their union and $G_{n,d}$ are \textbf{mutually contiguous}, that is, any sequence of events has probability tending to zero in one model if and only if it does in the other.
+
+An \textbf{$(n,d,\lambda)$-graph} is a $d$-regular graph on $n$ vertices whose adjacency eigenvalues on the orthogonal complement of the constant vectors have absolute value at most $\lambda$. For each $\alpha>0$, K\"uhn and Osthus~\cite[Theorem~1.11]{KOdense} proved that every sufficiently large such graph has a Hamilton decomposition if $d \ge \alpha n$ is even and $\lambda \le \eps n$, where $\eps=\eps(\alpha)>0$ is sufficiently small. We prove the following conjecture of K\"uhn and Osthus~\cite[Conjecture~4.4]{KO}.
+
+\begin{theorem}\label{th:decomp}
+    Suppose that $nd$ is even, $d=d(n) \to \infty$ and $d=o(n)$. Then with high probability $G_{n,d}$ has a Hamilton decomposition.
+\end{theorem}
+
+For an $(n,d,\lambda)$-graph, Dragani\'c, Kim, Lee, Munh\'a Correia, Pavez-Sign\'e and Sudakov~\cite[Theorem~1.8]{Dra} proved the existence of at least $(1-\eps)d/2$ edge-disjoint Hamilton cycles for any fixed $\eps>0$, provided $d/\lambda$ is sufficiently large in terms of $\eps$. The remaining degree can still tend to infinity.
+
+Let $H(G)$ count the unoriented Hamilton cycles of $G$. If deleting a Hamilton cycle from an $r$-regular graph $G$ leaves $F$, the number of cycles we can delete from $G$ is $H(G)$ and the number we can add to $F$ is $H(\overline{F})$. For each vertex $i$,
+\[
+    \deg_G(i)=r,\qquad \deg_{\overline{F}}(i)=n-1-(r-2)=n+1-r.
+\]
+For $2 \le r \le n-1$ with $nr$ even, $\E H(G_{n,r})>0$. Indeed, join each vertex in a cyclic order to the nearest $\lfloor r/2 \rfloor$ vertices on either side, adding the antipodal matching if $r$ is odd. Put
+\[
+    R(n,r)=\frac{\E[H(G_{n,r})^2]}{(\E H(G_{n,r}))^2}.
+\]
+We need the \textbf{relative variance}
+\[
+    R(n,r)-1=\frac{\Var H(G_{n,r})}{(\E H(G_{n,r}))^2}
+\]
+at both degrees.
+
+\begin{theorem}\label{th:variance}
+    Put $p=r/(n-1)$ and $q=1-p$. There is an absolute constant $r_0$ such that, uniformly for integers $r$ with $nr$ even and $\min(r,n-1-r) \ge r_0$,
+    \[
+        R(n,r)-1=O \left((npq)^{-3} \right).
+    \]
+    If $r \to \infty$ and $r=o(n)$, then
+    \[
+        R(n,r)-1 \sim \frac{2}{3r^3}.
+    \]
+\end{theorem}
+
+For fixed $r \ge 3$, Robinson and Wormald~\cite[Section~1]{RW} stated the limit
+\[
+    R(n,r) \to \frac{r}{r-2} \exp \left(-\frac{2}{r-1} \right).
+\]
+See Janson~\cite[Theorem~2 and Remark~14]{Janson} for the passage from the pairing model to simple graphs, and Frieze, Jerrum, Molloy, Robinson and Wormald~\cite[Section~4]{FJMRW} for the second moment in the pairing model for $r \ge 4$. Expanding the logarithm of the limit in powers of $1/(r-1)$ gives
+\[
+    \log \frac{r}{r-2}-\frac{2}{r-1}
+    =2 \sum_{j=1}^{\infty} \frac{1}{(2j+1)(r-1)^{2j+1}}
+    =\frac{2}{3(r-1)^3}+O(r^{-5}).
+\]
+The cancellation of the terms of orders $r^{-1}$ and $r^{-2}$ is essential for growing $r$. Johnson and Paquette~\cite[Theorems~1.2 and 1.3]{JP} compared the pairing model with its law after marking a Hamilton cycle. In their range of growing degrees, the total variation distance tends to zero. Their transfer of polynomial probability bounds to simple graphs requires $r=o(\sqrt{\log n})$.
+
+Write
+\[
+    f_{n,r}=\P(G_{n,r} \text{ has no Hamilton decomposition}).
+\]
+A bound of order $r^{-2}$ on both relative variances would give a harmonic sum on iterating the following inequality.
+
+\begin{lemma}\label{lem:delete}
+    For $4 \le r \le n-1$ with $nr$ even,
+    \[
+        f_{n,r} \le f_{n,r-2}+\frac{1}{2} \sqrt{R(n,r)-1}
+            +\frac{1}{2} \sqrt{R(n,n+1-r)-1}.
+    \]
+\end{lemma}
+
+\begin{proof}
+    Choose uniformly a pair $(G,C)$ consisting of a simple $r$-regular graph on $[n]$ and a Hamilton cycle in it. Put $F=G-C$. Each $G$ occurs $H(G)$ times and each $F$ occurs $H(\overline{F})$ times. Since $\overline{G_{n,r-2}}$ has the law of $G_{n,n+1-r}$, the densities of $G$ and $F$ with respect to the uniform laws at degrees $r$ and $r-2$ are respectively
+    \[
+        \frac{H(G)}{\E H(G_{n,r})}
+        \quad \text{and} \quad
+        \frac{H(\overline{F})}{\E H(G_{n,n+1-r})}.
+    \]
+    For $j=r$ and $j=n+1-r$, respectively, the total variation distance is
+    \[
+        \frac{1}{2} \E \left|\frac{H(G_{n,j})}{\E H(G_{n,j})}-1 \right|
+        \le \frac{1}{2} \sqrt{R(n,j)-1}
+    \]
+    by Cauchy--Schwarz. Every Hamilton decomposition of $F$ extends to one of $G$ by adding $C$. Thus under the law of the pair,
+    \begin{align*}
+        f_{n,r}-\frac{1}{2} \sqrt{R(n,r)-1}
+        &\le \P(G \text{ has no Hamilton decomposition})\\
+        &\le \P(F \text{ has no Hamilton decomposition})\\
+        &\le f_{n,r-2}+\frac{1}{2} \sqrt{R(n,n+1-r)-1}. \qedhere
+    \end{align*}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:decomp}]
+    We may assume that $d$ has fixed parity. Fix a sufficiently large integer $b$ of the same parity.
+
+    For $r=b+2,b+4,\ldots,d$, we have $r \le d=o(n)$ and the complementary degree of $n+1-r$ is $r-2$. Thus Theorem~\ref{th:variance} gives, uniformly in $r$,
+    \[
+        R(n,r)-1=O(r^{-3}),\qquad R(n,n+1-r)-1=O((r-2)^{-3}).
+    \]
+    By Lemma~\ref{lem:delete},
+    \[
+        f_{n,r} \le f_{n,r-2}+O(r^{-3/2})
+    \]
+    uniformly in $r$. Summing gives
+    \[
+        f_{n,d} \le f_{n,b}+O \left(\sum_{r>b} r^{-3/2} \right)
+        = f_{n,b}+O(b^{-1/2}),
+    \]
+    where the implied constant is independent of $b$. By Kim and Wormald~\cite[Corollary~2 and its proof]{KW}, $f_{n,b}=o(1)$. Letting $n \to \infty$ and then $b \to \infty$ proves the theorem.
+\end{proof}
+
+Combining the deletion argument with a deterministic decomposition theorem, we can cover all degrees $d \ge 3$.
+
+\begin{corollary}\label{cor:all}
+    For every sequence $3 \le d \le n-1$ with $nd$ even, $G_{n,d}$ has a Hamilton decomposition with high probability.
+\end{corollary}
+
+\begin{proof}
+    If $d \ge \lfloor n/2 \rfloor$, every such graph of sufficiently large order has a Hamilton decomposition by Csaba, K\"uhn, Lo, Osthus and Treglown~\cite[Theorem~1.1.3]{CKLOT}. Fix the parity of $d$ and choose $b$ as in the proof of Theorem~\ref{th:decomp}. For $b+2 \le r \le d < \lfloor n/2 \rfloor$,
+    \[
+        \min(r,n-1-r)=r,\qquad \min(n+1-r,r-2)=r-2.
+    \]
+    The same summation therefore gives
+    \[
+        f_{n,d} \le f_{n,b}+O(b^{-1/2})
+        \qquad (b \le d<\lfloor n/2 \rfloor)
+    \]
+    uniformly in $d$ of this parity. For the finitely many degrees from $3$ to $b$, we use the fixed-degree result. Let $n \to \infty$ and then $b \to \infty$.
+\end{proof}
+
+Isaev, McKay, Southwell and Zhukovskii~\cite[Lemma~1.5]{IMSZ} related the distribution of a union of edge-disjoint regular graphs to the number of regular factors. Hollom, Lichev, Mond, Portier and Wang~\cite[Corollary~3.2]{HLMPW} obtained a summable total variation bound for adding a perfect matching when $n$ is even and $3 \le r \le n^{1/10}$. In the same range with $r \to \infty$, Portier~\cite[Theorem~1.2]{Portier} compared the regular graph with a union of $r$ edge-disjoint perfect matchings in total variation. Pairing the matchings gives $2$-factors which need not be connected. For fixed $r \ge 3$ and even $n$, a preprint of He~\cite[Theorem~3]{He} claims that with high probability $G_{n,r}$ has a partition into perfect matchings in which the union of any two is a Hamilton cycle.
+
+Kim and Wormald~\cite[Section~3]{KW} deleted Hamilton cycles in their algorithm for fixed even degree. For perfect matchings, Gao~\cite[Section~4.2.1]{Gao} used the incidence graph between two successive degrees. For regular bipartite graphs, Mira~\cite[Appendix~B, Proposition~B.1]{Mira} compared both marginal laws on deleting a perfect matching and bounded the sum of the total variation errors over successive degrees.
+
+For fixed $r \ge 3$, put $H=H(G_{n,r})$. The limiting distribution of $H/\E H$ in Janson~\cite[Theorem~2]{Janson} is a product with one factor for each odd cycle length starting at three. In the logarithm of the limiting second moment, the term $2/(3(r-1)^3)$ comes from triangles. For growing sublinear degree, triangles account for asymptotically all the variance.
+
+Gao~\cite[Conjectures~2 and~3]{Gao} conjectured that the number of Hamilton cycles is asymptotically normal when $\min(r,n-r) \to \infty$. We prove this for $r \to \infty$ and $r=o(n)$.
+
+\begin{theorem}\label{th:normal}
+    Suppose that $nr$ is even, $r \to \infty$ and $r=o(n)$. Let $H$ and $X$ count the Hamilton cycles and triangles, respectively, of $G_{n,r}$. Then
+    \[
+        \frac{H-\E H}{\sqrt{\Var H}}+\frac{X-\E X}{\sqrt{\Var X}}
+        \longrightarrow 0 \quad \text{in } L^2,
+        \qquad
+        \frac{H-\E H}{\sqrt{\Var H}} \xrightarrow{\mathrm{d}} N(0,1).
+    \]
+\end{theorem}
+
+For the uniform graph $G(n,m)$ with $n$ labelled vertices and $m$ edges at fixed density, Janson~\cite[Remark~3.2]{Janson94} approximated the number of Hamilton cycles by an affine function of the number of paths of length two. In an $r$-regular graph, the number of such paths is always
+\[
+    \sum_{i=1}^{n} \binom{\deg(i)}{2}=n \binom{r}{2}.
+\]
+We use triangles as Gao~\cite[Sections~2 and~3.2]{Gao} did for perfect matchings in random regular graphs. For a fixed Hamilton cycle $C$, the estimates underlying Theorem~\ref{th:normal} are
+\[
+    \E(X \mid C \subseteq G_{n,r})-\E X
+    =\frac{\Cov(H,X)}{\E H}=-\frac{1}{3}+o(1),
+    \qquad \Var X \sim \frac{r^3}{6}.
+\]
+The triangle count is asymptotically normal. Combining these estimates with Theorem~\ref{th:variance} gives a limiting correlation of $-1$ between $H$ and $X$. The mean square of the sum in Theorem~\ref{th:normal} is $O(1/r+r/n)$.
+
+To prove Theorem~\ref{th:variance}, we calculate $\E H^2$ by counting graphs containing two given Hamilton cycles $C,D$. Frieze, Jerrum, Molloy, Robinson and Wormald~\cite[Section~4]{FJMRW} grouped pairs in the pairing model by the number of common edges and the number of paths they form. These numbers determine how many cycles contain the prescribed paths. To exclude every further common edge, we also need the positions of the paths, which may be long. We record them by a cyclic word on $C$.
+
+The error in the exponent in McKay's sparse enumeration formula is $O(r^3/n)=o(r^{-3})$ for $r=o(n^{1/6})$. For $r$ close to $n-1$, we apply the formula to the complement. Between these extremes, we use the degree integral of Isaev and McKay~\cite{IM} for $K_n-X$, where $X$ is a graph of maximum degree $\Delta(X) \le 4$. Comparison with the sparse formula gives two corrections to the probability of containing $X$. The second may involve triangles. For given degrees in $X$, the first depends on the arrangement of the edges only through
+\[
+    \sum_{ij \in E(X)} \deg_X(i) \deg_X(j).
+\]
+
+
+For $X=C \cup D$, the word does not specify how the edges of $D \setminus C$ join the paths and isolated vertices. In the sparse exponent and its first correction, we replace a sum over $D \setminus C$ by the corresponding sum over $C \setminus D$. Interchanging $C$ and $D$ preserves the weight of the ordered pair and reverses the change in the exponent, so the linear term cancels on averaging. With $p=r/(n-1)$, $q=1-p$ and $w=1/(npq)$, the resulting expansion is
+\[
+    R(n,r)=1+c_1(p)w+c_2(p)w^2+\frac{c_*}{r^3}+O \left(w^4+\frac{w^2}{n} \right)
+\]
+uniformly in the full range of Theorem~\ref{th:variance}. Here $c_1$ and $c_2$ are polynomials in $p$ and $c_*$ is a constant.
+
+We determine $c_1$ and $c_2$ by expanding the Hamilton count over collections of paths. When $p$ tends to a fixed point in an interval just below one, the centred adjacency matrix divided by $np$ has small absolute row sums and the expansion gives $R(n,r)-1=o(n^{-2})$. The fixed-degree limit determines $c_*$. The coefficients are
+\[
+    c_1 \equiv c_2 \equiv 0,\qquad c_*=\frac{2}{3}.
+\]
+
+\section{The second moment and sparse enumeration}\label{sec:paths}
+
+In this section, unless otherwise specified, $nr$ is even and $r_0 \le r \le n-1$ for a sufficiently large absolute constant $r_0$. For a graph $X$ on $[n]$, write $P_r(X)=\P(X \subseteq G_{n,r})$. Let $C,D$ be independent uniform Hamilton cycles of $K_n$. Counting ordered pairs and using that $P_r(C)$ is the same for every $C$, we have
+\begin{equation}\label{eq:ratio}
+    R(n,r)=\frac{\sum_{C,D} P_r(C \cup D)}{\big( \sum_C P_r(C) \big)^2}
+    =\E_{C,D} \frac{P_r(C \cup D)}{P_r(C)^2}.
+\end{equation}
+
+Both $C$ and $C \cup D$ have maximum degree at most four. For a graph $X$ on $[n]$ with $\Delta(X) \le 4$, put $h_i=\deg_X(i)$. For a degree sequence $g$ of positive even sum $L=\sum_i g_i$, put
+\[
+    M(L)=(L-1)!!,\qquad
+    \lambda=\frac{\sum_i g_i(g_i-1)}{2L},\qquad
+    A(g,X)=\lambda+\lambda^2+\frac{1}{L} \sum_{ij \in X}g_i g_j,
+\]
+where $ij \in X$ means $\{i,j\} \in E(X)$ and each edge is counted once. With $g_i=r-h_i$ and $\one$ the all-ones vector, McKay's sparse enumeration formula suggests approximating $P_r(X)$ by
+\begin{equation}\label{eq:Bzero}
+    B_0(X)=\frac{M(L)}{M(nr)} \prod_{i=1}^{n} \frac{r!}{g_i!}
+    \exp \{A(r \one,\varnothing)-A(g,X)\}.
+\end{equation}
+Put
+\[
+    H_j=\frac{1}{n} \sum_i h_i^j,\qquad V=H_2-H_1^2,\qquad
+    \bar{g}=r-H_1,\qquad
+    \Xi(X)=\frac{1}{n} \sum_{ij \in X}(H_1-h_i)(H_1-h_j).
+\]
+
+\begin{lemma}\label{lem:exponent}
+    For fixed degrees $h_i$, the exponent in $B_0(X)$ depends on $X$ only through $\Xi(X)$. In fact, for $g_i=r-h_i$,
+    \begin{equation}\label{eq:exponent}
+        A(r \one,\varnothing)-A(g,X)
+        =\frac{H_1^2}{4}+\frac{V}{2}-\frac{\Xi(X)}{\bar{g}}-\frac{V^2}{4 \bar{g}^2}.
+    \end{equation}
+\end{lemma}
+
+\begin{proof}
+    Since $g_i=\bar{g}+H_1-h_i$ and $L=n \bar{g}$,
+    \[
+        2 \lambda+1=\frac{\sum_i g_i^2}{L}=\bar{g}+\frac{V}{\bar{g}},\qquad
+        \lambda+\lambda^2=\frac{(\bar{g}+V/\bar{g})^2-1}{4}.
+    \]
+    Also,
+    \[
+        \sum_{ij \in X}(2H_1-h_i-h_j)=\sum_i h_i(H_1-h_i)=-nV,
+    \]
+    so
+    \[
+        \frac{1}{L} \sum_{ij \in X}g_i g_j
+        =\frac{\bar{g}H_1}{2}-V+\frac{\Xi(X)}{\bar{g}}.
+    \]
+    Subtracting the two contributions from $A(r \one,\varnothing)=(r^2-1)/4$ gives \eqref{eq:exponent}.
+\end{proof}
+
+\subsection{Prescribing the common edges}
+
+Fix $C$ and number its vertices in cyclic order. Write $\one_{\mathcal{A}}$ for the indicator of an event $\mathcal{A}$. Record $C \cap D$ by a cyclic word $\omega$ with labelled positions, taking indices modulo $n$. Put
+\[
+    \omega_i=
+    \begin{cases}
+        \Sh & \text{if } \{i,i+1\} \in E(D),\\
+        \U & \text{otherwise},
+    \end{cases}
+    \qquad
+    U_i=\one_{\{\omega_i=\U\}}.
+\]
+Write
+\[
+    m=|E(C) \setminus E(D)|=\sum_i U_i=nx,\qquad
+    k=|E(C) \cap E(D)|=n-m=ns.
+\]
+Let $h=\sum_i U_i(1-U_{i+1})$ count the occurrences of $\U \Sh$. For $k=n$, we have $D=C$ and $h=0$. For $k<n$, each $\U \Sh$ marks the start of a path of common edges, so $C \cap D$ consists of $h$ paths of positive length and $m-h$ isolated vertices.
+
+Fix a word with $m>0$ and choose $D$ afresh. Here $k$ and $m$ refer to the prescribed word. We require the $k$ edges marked $\Sh$ and allow $D$ to contain further edges of $C$. Contract the paths of $\Sh$ edges. The contracted paths and the isolated vertices form $m$ \textbf{blocks}. Choose a uniform directed cyclic order of the blocks and orient the paths independently and uniformly. Join the end of each block to the beginning of the next. For the set $J$ of these \textbf{joining edges}, put
+\[
+    K'=|J \cap E(C)|,\qquad |E(C) \cap E(D)|=k+K',\qquad I=\one_{\{K'=0\}}.
+\]
+Write $\P_\omega$ and $\E_\omega$ for probability and expectation under this construction, before imposing $I=1$.
+
+\begin{lemma}\label{lem:completion}
+    For $n \ge 3$ and $m>0$, forgetting the direction gives a uniform Hamilton cycle containing the $\Sh$ edges. The number of such cycles is
+    \[
+        2^h(m-1)!/2.
+    \]
+    The probability $\P_\omega(I=1)$ need not be determined by $m$ and $h$.
+\end{lemma}
+
+\begin{proof}
+    The $(m-1)!$ directed cyclic orders and $2^h$ choices of orientations give equally likely descriptions. Each cycle has two descriptions, one in each direction, even for $m=1,2$.
+
+    For $C=(1,\ldots,6)$, prescribe $12,34$ or $12,45$. In either case, $m=4$, $h=2$ and there are twelve completions. Directing each from $1$ to $2$, we obtain
+    \[
+        \begin{array}[b]{c@{\qquad}c@{\qquad}c}
+            \text{Prescribed edges} & \text{Completions with } I=1 & \P_\omega(I=1)\\
+            12,34 & 126435 & 1/12\\
+            12,45 & 125463,\ 126354,\ 126453 & 3/12.
+        \end{array} \qedhere
+    \]
+\end{proof}
+
+For a word with $m>0$, put
+\[
+    z_i=U_{i-1}+U_i,\qquad g_i=r-2-z_i,\qquad
+    \bar{g}=\frac{1}{n} \sum_i g_i=r-2-2x.
+\]
+On $I=1$, the degree of $i$ in $C \cup D$ is $2+z_i$. For either value of $I$ and any edge set $E$, put
+\[
+    \delta_i=g_i-\bar{g}=2x-z_i,\qquad
+    V=\frac{1}{n} \sum_i \delta_i^2,\qquad
+    \Xi_E=\frac{1}{n} \sum_{ij \in E} \delta_i \delta_j.
+\]
+Define
+\begin{equation}\label{eq:Q}
+    Q=1-2x-x^2-\frac{V}{2}+\frac{V^2}{4 \bar{g}^2}+\frac{\Xi_C+\Xi_J}{\bar{g}},
+\end{equation}
+where an edge of $J \cap E(C)$ contributes to both sums. In $\Xi_C$ we use the $\delta_i$ of the word, which on $I=1$ come from $C \cup D$. Using the degrees in $C$ alone gives $\Xi(C)=0$. Give $\omega$ the weight
+\begin{equation}\label{eq:W}
+    W(\omega)=\frac{(m-1)!}{(n-1)!}
+    \frac{[(r-2)(r-3)]^m}{[r(r-1)]^n}
+    \left( \frac{2(r-2)}{r-3} \right)^h
+    \frac{M(n(r-2)-2m)M(nr)}{M(n(r-2))^2}.
+\end{equation}
+
+\begin{lemma}\label{lem:word-sum}
+    For independent uniform Hamilton cycles $C,D$, we have
+    \begin{equation}\label{eq:sum}
+        \E_{C,D} \frac{B_0(C \cup D)}{B_0(C)^2}
+        =\frac{2}{(n-1)! B_0(C)}
+        +\sum_{\omega:m>0}W(\omega) \E_\omega[I e^{-Q}].
+    \end{equation}
+    Here $Q=O(1)$ uniformly for $m>0$. The term with $D=C$ is exponentially small. In fact, for some absolute $c>0$,
+    \[
+        \log \left( \frac{(n-1)!}{2} B_0(C) \right)
+        =n \left( \log(r-1)+\frac{r-2}{2} \log \frac{r-2}{r} \right)+O(\log n)
+        \ge c n.
+    \]
+\end{lemma}
+
+\begin{proof}
+    For $C$ alone, $H_1=2$ and $V=\Xi(C)=0$, so
+    \[
+        A(r \one,\varnothing)-A((r-2) \one,C)=1,\qquad
+        B_0(C)=[r(r-1)]^n \frac{M(n(r-2))}{M(nr)} e
+    \]
+    by \eqref{eq:exponent} and \eqref{eq:Bzero}. By Stirling's formula,
+    \[
+        \begin{aligned}
+            \log \frac{(n-1)! B_0(C)}{2}
+            &=n \log \frac{n}{e}+n \log(r(r-1))\\
+            &\quad +\frac{n(r-2)}{2} \log \frac{n(r-2)}{e}
+            -\frac{nr}{2} \log \frac{nr}{e}+O(\log n).
+        \end{aligned}
+    \]
+    This gives the stated estimate since $((r-2)/2) \log(1+2/(r-2)) \le 1$.
+
+    Fix a word with $m>0$. Since $|\delta_i| \le 2$, $|J|=m \le n$ and $\bar{g} \ge r-4$, we have $Q=O(1)$ by \eqref{eq:Q}. On $I=1$,
+    \[
+        h_i=2+z_i,\qquad H_1=2+2x,\qquad L=n(r-2)-2m,\qquad
+        \Xi(C \cup D)=\Xi_C+\Xi_J.
+    \]
+    Thus
+    \[
+        \begin{aligned}
+            A(g,C \cup D)-2A((r-2) \one,C)+A(r \one,\varnothing)
+            &=2-(1+x)^2-\frac{V}{2}+\frac{\Xi_C+\Xi_J}{\bar{g}}
+            +\frac{V^2}{4 \bar{g}^2}\\
+            &=Q
+        \end{aligned}
+    \]
+    by \eqref{eq:exponent} and \eqref{eq:Q}. There are $2h$ changes of letter and $m-h$ occurrences of $\U \U$, so
+    \[
+        \prod_i \frac{(r-2)!}{g_i!}
+        =(r-2)^{2h}[(r-2)(r-3)]^{m-h}.
+    \]
+    The proportion of cycles containing the prescribed edges is $2^h(m-1)!/(n-1)!$ by Lemma~\ref{lem:completion}. Multiplying by this proportion gives, on $I=1$,
+    \[
+        \frac{2^h(m-1)!}{(n-1)!} \frac{B_0(C \cup D)}{B_0(C)^2}
+        =W(\omega)e^{-Q}
+    \]
+    by \eqref{eq:Bzero} and \eqref{eq:W}. The indicator $I$ counts each $D \ne C$ only for its exact word. Adding the contribution of $D=C$ gives \eqref{eq:sum}.
+\end{proof}
+
+\subsection{Word weights and a two-state chain}
+
+Following Johnson and Paquette~\cite[(48) and Section~4.1]{JP}, we use a two-state chain to account for the factor $(2(r-2)/(r-3))^h$ in \eqref{eq:W}. At a vertex of an $r$-regular graph containing $C$, let $e,f$ be the two edges of $C$ and choose a uniform pair $B$ of incident edges. Then
+\[
+    \P(f \in B \mid e \notin B)=\frac{2}{r-1},\qquad
+    \P(f \in B \mid e \in B)=\frac{1}{r-1}.
+\]
+Take these probabilities for the transitions into $\Sh$. In the order $\U,\Sh$, the transition matrix $P$, stationary probability $\alpha$ of $\U$ and second eigenvalue $\rho$ are
+\[
+    P=\frac{1}{r-1}
+    \begin{pmatrix}
+        r-3&2\\
+        r-2&1
+    \end{pmatrix},
+    \qquad \alpha=\frac{r-2}{r},\qquad \rho=-\frac{1}{r-1}.
+\]
+We use the chain only to assign the weights
+\[
+    \nu(\omega)=\prod_{i=1}^{n} P_{\omega_i \omega_{i+1}},\qquad
+    \sum_\omega \nu(\omega)=\tr(P^n)=1+\rho^n.
+\]
+
+\begin{lemma}\label{lem:tilt}
+    For $m>0$, we have
+    \[
+        \frac{W(\omega)}{\nu(\omega)}
+        =\frac{(m-1)!}{(n-1)!} \frac{(r-2)^m}{r^n}
+          \frac{M(n(r-2)-2m)M(nr)}{M(n(r-2))^2}.
+    \]
+    In particular,
+    \begin{equation}\label{eq:tilt}
+        \begin{aligned}
+            W(\omega)&=\nu(\omega)x^{-1/2} \exp \{nF(x)+O(1/m)\},\\
+            F(x)&=x \log((r-2)x)+\frac{r-2-2x}{2} \log(r-2-2x)\\
+                &\quad +\frac{r}{2} \log r-(r-2) \log(r-2)-\log r.
+        \end{aligned}
+    \end{equation}
+    For $0 \le x \le 1$, with $F(0)$ defined by continuity, we have
+    \begin{equation}\label{eq:F}
+        0 \le F(x) \le \left( \frac{1}{\alpha}+\frac{1}{r-4} \right)(x-\alpha)^2 \le 2(x-\alpha)^2.
+    \end{equation}
+\end{lemma}
+
+\begin{proof}
+    Each of $\U \Sh$ and $\Sh \U$ occurs $h$ times. Thus
+    \[
+        \nu(\omega)=\frac{(r-3)^{m-h}2^h(r-2)^h}{(r-1)^n}
+        =\frac{(r-3)^m}{(r-1)^n} \left( \frac{2(r-2)}{r-3} \right)^h,
+    \]
+    giving the exact ratio by \eqref{eq:W}. Stirling's formula gives
+    \[
+        \log \frac{(m-1)!}{(n-1)!}
+        =(m-n) \log \frac{n}{e}+m \log x-\frac{1}{2} \log x+O(1/m).
+    \]
+    For even $l$, $M(l)=\sqrt{2}(l/e)^{l/2}e^{O(1/l)}$. Since $n(r-2)-2m \ge n(r-4)$,
+    \[
+        \begin{aligned}
+            \log \frac{M(n(r-2)-2m)M(nr)}{M(n(r-2))^2}
+            &=(n-m) \log \frac{n}{e}+\frac{n(r-2-2x)}{2} \log(r-2-2x)\\
+            &\quad +\frac{nr}{2} \log r-n(r-2) \log(r-2)+O(1/n).
+        \end{aligned}
+    \]
+    Adding $m \log(r-2)-n \log r$ to the sum gives \eqref{eq:tilt}.
+
+    We have $F(\alpha)=F'(\alpha)=0$ and
+    \[
+        F'(x)=\log \frac{(r-2)x}{r-2-2x},\qquad
+        F''(x)=\frac{1}{x}+\frac{2}{r-2-2x},\qquad F''(\alpha)=\frac{1}{\alpha^2}.
+    \]
+    Thus $F \ge 0$. For $0<x \le 1$,
+    \[
+        \left(F(x)-x \log(x/\alpha)+x-\alpha \right)''
+        =\frac{2}{r-2-2x} \le \frac{2}{r-4}.
+    \]
+    The expression in parentheses and its first derivative vanish at $\alpha$. Integrating twice and using $\log t \le t-1$ gives
+    \[
+        F(x) \le x \log(x/\alpha)-x+\alpha+\frac{(x-\alpha)^2}{r-4}
+        \le \frac{(x-\alpha)^2}{\alpha}+\frac{(x-\alpha)^2}{r-4}.
+    \]
+    Extending to zero by continuity gives \eqref{eq:F}.
+\end{proof}
+
+Put $Z=\sqrt{n}(\alpha-x)=\sqrt{n}(s-2/r)$. Then $e^{2nF(x)} \le e^{4Z^2}$ by \eqref{eq:F}. For real $t$, let $L(t)$ be the logarithm of the larger eigenvalue of $\diag(e^t,1)P$.
+
+\begin{lemma}\label{lem:wordtail}
+    Fix $\gamma>4$ and take $r_0$ sufficiently large. Then
+    \[
+        L(0)=0,\qquad L'(0)=\alpha,\qquad L''(0)=\frac{2(r-2)^2}{r^3}.
+    \]
+    For $|t| \le 2 \gamma$,
+    \begin{equation}\label{s:trace}
+        \sum_\omega \nu(\omega)e^{tn(x-\alpha)}
+        =e^{n(L(t)-\alpha t)}(1+O(2^{-n})).
+    \end{equation}
+    For each fixed nonnegative integer $\ell$,
+    \begin{equation}\label{eq:tail}
+        \sum_\omega \nu(\omega)(1+|Z|^\ell)e^{4Z^2}=O_\ell(1).
+    \end{equation}
+    Moreover,
+    \begin{equation}\label{eq:total}
+        \sum_{\omega:0<x<1/2} W(\omega)=e^{-\Omega(n)},\qquad
+        \sum_{\omega:x \ge 1/2} W(\omega)=O(1).
+    \end{equation}
+\end{lemma}
+
+\begin{proof}
+    The eigenvalues $e^{L(t)}$ and $\mu(t)$ of $\diag(e^t,1)P$ are the roots of
+    \[
+        u^2-\frac{(r-3)e^t+1}{r-1}u-\frac{e^t}{r-1}=0.
+    \]
+    Thus $L(0)=0$. Differentiating $(r-1)e^{L(t)}=(r-3)e^t+1+e^{t-L(t)}$ at zero gives
+    \[
+        rL'(0)=r-2,\qquad
+        rL''(0)=r-3+(1-\alpha)^2-(r-1) \alpha^2=2 \alpha^2.
+    \]
+    On $[-2 \gamma,2 \gamma]$, the roots converge with their first two derivatives to $e^t,0$ as $r \to \infty$, by the quadratic formula. For $r_0$ sufficiently large,
+    \[
+        |L''(t)| \le \frac{1}{2 \gamma},\qquad
+        L(t)-\alpha t \le \frac{t^2}{4 \gamma},\qquad
+        |\mu(t)| \le \frac{1}{2} e^{L(t)}.
+    \]
+    Since each $\U$ contributes a factor $e^t$,
+    \[
+        \sum_\omega \nu(\omega)e^{tnx}
+        =\tr \big((\diag(e^t,1)P)^n \big)=e^{nL(t)}+\mu(t)^n,
+    \]
+    which gives \eqref{s:trace}.
+
+    For $0 \le u \le \sqrt{n}$, take $t=\pm 2 \gamma u/\sqrt{n}$ in \eqref{s:trace}. Then
+    \[
+        \sum_{\omega:|Z| \ge u} \nu(\omega)
+        \le e^{-2 \gamma u^2} \sum_\omega \nu(\omega)
+            \big(e^{2 \gamma uZ}+e^{-2 \gamma uZ} \big)
+        \le 4e^{-\gamma u^2}.
+    \]
+    For $u>\sqrt{n}$, the sum is empty. Summing over $j \le |Z|<j+1$ gives
+    \[
+        \sum_\omega \nu(\omega)(1+|Z|^\ell)e^{4Z^2}
+        \le 4 \sum_{j \ge 0}(1+(j+1)^\ell)e^{4(j+1)^2-\gamma j^2}
+        =O_\ell(1)
+    \]
+    since $\gamma>4$. For $x>0$, $W(\omega)=O(\nu(\omega)x^{-1/2}e^{2Z^2})$ by \eqref{eq:tilt} and \eqref{eq:F}. Since $\alpha \ge 3/4$,
+    \[
+        \begin{aligned}
+            \sum_{\omega:0<x<1/2} W(\omega)
+            &=O \left( \sqrt{n} \sum_{\omega:|Z| \ge \sqrt{n}/4} \nu(\omega)e^{2Z^2} \right)
+              =O \left( \sqrt{n}e^{-n/8} \right),\\
+            \sum_{\omega:x \ge 1/2} W(\omega)
+            &=O \left( \sum_\omega \nu(\omega)e^{2Z^2} \right)=O(1)
+        \end{aligned}
+    \]
+    by \eqref{eq:tail}.
+\end{proof}
+
+\subsection{Prescribing and avoiding edges at small degrees}\label{sec:sparse}
+
+Bollob\'as and McKay~\cite[proof of Theorem~3]{BM} and Gao~\cite[Section~3.4]{Gao} used sparse enumeration to calculate the second moment of the number of perfect matchings.
+
+\begin{lemma}\label{lem:sparseprob}
+    Uniformly for $4<r \le n^{1/5}$ with $nr$ even and for all $X$ on $[n]$ of maximum degree at most four,
+    \[
+        P_r(X)=B_0(X) \exp \{O(r^3/n)\},\qquad
+        \log P_{n-1-r}(X)=-\frac{r|E(X)|}{n}+O(r^3/n).
+    \]
+\end{lemma}
+
+\begin{proof}
+    Let $N(g,X)$ count the simple graphs on $[n]$ with degree sequence $g$ avoiding $X$. Suppose $r-4 \le g_i \le r$ and $L=\sum_i g_i$ is even. In the notation of McKay~\cite[Theorem~1.1]{McKayDense}, $E=L/2=\Theta(nr)$, $d_{\max}=\max_i g_i \ge 1$, $x_{\max}=\Delta(X) \le 4$ and
+    \[
+        \Delta=d_{\max}(d_{\max}+x_{\max}) \le r(r+4)=o(E),
+        \qquad \frac{\Delta^2}{E}=O(r^3/n).
+    \]
+    The corresponding bound $2+d_{\max}(3d_{\max}/2+x_{\max}+1)$ in~\cite{McKay} is also $O(r^2)$.
+
+    For feasibility, minimise the total number of loops, forbidden edges and excess copies of allowed edges over all pairings of the $L$ half-edges. For an offending pair at $i,j$, choose a pair at $x,y$ whose ends avoid $i,j$ and all their current and forbidden neighbours. This excludes only $O(r^2)=o(L)$ half-edges. Replacing $ij,xy$ by $ix,jy$ lowers the total, even if both pairs are loops, since the new edges then give just one excess copy.
+
+    Thus McKay~\cite[Theorem~4.6]{McKay}, in the form of~\cite[Theorem~1.1]{McKayDense}, gives
+    \begin{equation}\label{s:mckay}
+        N(g,X)=\frac{M(L)}{\prod_i g_i!} \exp \{-A(g,X)+O(r^3/n)\}.
+    \end{equation}
+    For $g_i=r-h_i$, deleting the edges of $X$ gives
+    \[
+        P_r(X)=\frac{N(g,X)}{N(r \one,\varnothing)}
+        =B_0(X) \exp \{O(r^3/n)\}
+    \]
+    by \eqref{s:mckay} and \eqref{eq:Bzero}. By complementation,
+    \[
+        \begin{aligned}
+            \log P_{n-1-r}(X)
+            &=\log \frac{N(r \one,X)}{N(r \one,\varnothing)}
+            =A(r \one,\varnothing)-A(r \one,X)+O(r^3/n)\\
+            &=-\frac{r^2|E(X)|}{nr}+O(r^3/n)
+        \end{aligned}
+    \]
+    by \eqref{s:mckay}.
+\end{proof}
+
+\section{An integral for prescribed degrees}\label{sec:factor}
+
+For $r \asymp n^{1/6}$, we have $r^3/n \asymp r^{-3}$, so the error bound in Lemma~\ref{lem:sparseprob} is already of the order of the relative variance. For $G(n,p)$, each edge of $K_n$ is present independently with probability $p$. Conditioning on $r$-regularity gives another way to calculate $P_r(X)$.
+
+Let $0<r<n-1$ be an integer and $X$ a graph on $[n]$ with $\Delta(X) \le 4$. Put
+\[
+    D=K_n-X,\qquad h_i=\deg_X(i),\qquad p=\frac{r}{n-1},\qquad q=1-p,\qquad b=npq.
+\]
+Choose each edge of $D$ independently with probability $p$ to form a graph $G$. For $\theta \in \R^n$ and $\ii=\sqrt{-1}$, put
+\[
+    F(\theta)=\exp \left(-\ii \sum_{i=1}^{n}(r-h_i) \theta_i \right)
+        \prod_{ij \in D} \left(q+p e^{\ii(\theta_i+\theta_j)} \right).
+\]
+Fourier inversion gives
+\[
+    \P \bigl(\deg_G(i)=r-h_i \text{ for all }i \bigr)
+    =\frac{1}{(2 \pi)^n} \int_{(-\pi,\pi]^n}F(\theta) d \theta.
+\]
+Write $Q(D)$ for the signless Laplacian of $D$, with each edge counted once in
+\[
+    x^{\mathsf{T}}Q(D)x=\sum_{ij \in D}(x_i+x_j)^2.
+\]
+Put $U=Q(D)/n$. Since $Q(D)=(n-2)I+\one\one^{\mathsf T}-Q(X)$ and $\|Q(X)\|_{\mathrm{op}}\le 2\Delta(X)\le 8$, we have $\lambda_{\min}(U)\ge 1-10/n>0$ for $n>10$. Take $Y \sim N(0,(bU)^{-1})$. Write $\gamma_l$ for the coefficient of $z^l$ in $\log(q+p e^{\ii z})$. With $\ell_0=400$ and $a_0=398$, put
+\[
+    Z=\ii q \sum_{i=1}^{n} h_iY_i+
+        \sum_{l=3}^{\ell_0} \gamma_l \sum_{ij \in D}(Y_i+Y_j)^l,
+    \qquad K=\sum_{a=1}^{a_0} \frac{\kappa_a(Z)}{a!}.
+\]
+We take cumulants without complex conjugation, defined by the formal identity
+\[
+    \sum_{a \ge 1} \frac{\kappa_a(Z)}{a!}t^a
+    =\log \left(\sum_{j \ge 0} \frac{\E Z^j}{j!}t^j \right).
+\]
+For random variables $Z_1,\ldots,Z_a$ with all moments finite, the joint cumulant is
+\[
+    \kappa(Z_1,\ldots,Z_a)
+    =\sum_{\pi}(-1)^{|\pi|-1}(|\pi|-1)!
+        \prod_{A\in\pi}\E\prod_{j\in A} Z_j,
+\]
+where $\pi$ ranges over the partitions of $[a]$.
+
+\begin{proposition}\label{lem:factor}
+    Uniformly over graphs $X$ on $[n]$ with $\Delta(X)\le 4$ and integers $r$ with $nr$ even and $\min(r,n-1-r) \ge n^{1/20}/2$, we have
+    \[
+        \int_{(-\pi,\pi]^n}F(\theta) d \theta
+        =\frac{2}{\sqrt{\det U}} \left(\frac{2 \pi}{b} \right)^{n/2}
+        \exp \left(K+O(n^{-4}) \right).
+    \]
+\end{proposition}
+
+\begin{proof}
+    We apply Isaev and McKay~\cite[Assumptions~1.1 and Theorem~1.2]{IM} to the host graph $D$, with $\sigma=1/40$ and precision exponent $4$. Take
+    \[
+        d_i=r-h_i,\qquad \beta_i=\frac12\log\frac{p}{q}\qquad (i\in[n]).
+    \]
+    For large $n$ we have $0<d_i\le\deg_D(i)=n-1-h_i$ and $\sum_i d_i=nr-2|E(X)|$ is even. The sequence $\mathbf d=(d_1,\ldots,d_n)$ is graphical by the Erd\H{o}s--Gallai criterion. Indeed, since $r-4\le d_i\le r$, the inequalities are immediate for $k\le r-4$ and $k\ge r+1$. For $r-4<k\le r$ we have
+    \[
+        k(r-k+1)\le 4r\le(n-r)(r-4)\le(n-k)(r-4).
+    \]
+
+    We have $\beta_i-\beta_j=0$ for all $i,j$. In the notation of Isaev and McKay, the edge probabilities and the discrepancies in the degrees are
+    \[
+        \lambda_{ij}=\frac{e^{\beta_i+\beta_j}}{1+e^{\beta_i+\beta_j}}=p\quad(ij\in D),
+        \qquad
+        \delta_i=p(n-1-h_i)-(r-h_i)=qh_i.
+    \]
+    Their density $\lambda$ need not equal $p$. With $H_1=n^{-1}\sum_i h_i$ we have
+    \[
+        \lambda=\frac{\sum_i d_i}{\sum_i\deg_D(i)}
+        =\frac{r-H_1}{n-1-H_1},\qquad
+        \Lambda=\lambda(1-\lambda)=\frac{(r-H_1)(n-1-r)}{(n-1-H_1)^2}.
+    \]
+    Since $0\le H_1\le4$ and $\min(r,n-1-r)\ge n^{1/20}/2$, we have $\Lambda\asymp pq\gg n^{-19/20}$, so $\Lambda\ge n^{\sigma-1}$ for large $n$.
+
+    Write $\partial_D S$ for the set of edges of $D$ with just one end in $S$. Since $|\partial_D S|\ge |S|(n-|S|-4)$, the edge expansion satisfies
+    \[
+        h(D)=\min_{1\le |S|\le n/2}\frac{|\partial_D S|}{|S|}
+        \ge n/2-4\ge\Lambda^{-1}\log^2 n.
+    \]
+    Also $\lambda_{\min}(Q(D))\ge n-10\ge n/2$. For the discrepancy vector $\delta=(\delta_1,\ldots,\delta_n)$,
+    \[
+        \|\delta\|_\infty\le 4\ll n^{1/80}\ll\Lambda^{1/2}n^{(1-\sigma)/2},
+        \qquad \|\delta\|_1\le4n=O(n^{1+\eps}).
+    \]
+    Thus their assumptions hold uniformly in $r$ and $X$ with $B=C=1$, $\tau_Q=1/2$ and any sufficiently small fixed $\eps>0$.
+
+    Since the quadratic coefficient of $\log(q+p e^{\ii z})$ is $-pq/2$, their matrix $A$ satisfies
+    \[
+        \Lambda n A=pq\,Q(D)=bU.
+    \]
+    The Gaussian density printed in~\cite[Theorem~1.2, p.~5]{IM} has an extraneous $\sum_{j=1}^n$ before $y^{\mathsf T}Ay$. Indeed, for $x\sim N(0,(\Lambda n)^{-1}I)$ and $T^{\mathsf T}AT=I$, the change of variables $y=Tx$ in~\cite[p.~15, after Lemma~3.2]{IM} gives the density
+    \[
+        \left(\frac{\Lambda n}{2\pi}\right)^{n/2}\sqrt{\det A}
+        \exp\left(-\frac{\Lambda n}{2}y^{\mathsf T}Ay\right).
+    \]
+    The covariance is $(\Lambda n A)^{-1}=(bU)^{-1}$. Writing $a_0$ for their cumulant cutoff $r_0$, we have
+    \[
+        \ell_0=2\left\lceil\frac{1+4}{\sigma}\right\rceil=400,\qquad a_0=\ell_0-2=398.
+    \]
+    Their Taylor coefficients satisfy $c_l(\lambda_{ij})=\gamma_l$. Since $\delta_i=qh_i$, their polynomial $R_{400}(Y)$ is $Z$. Replacing $Y$ by $-Y$ conjugates $Z$ and preserves the law of $Y$, so $K$ is real.
+
+    Let $N(D,\mathbf d)$ count the spanning subgraphs of $D$ with degree sequence $\mathbf d$. Each has $m=\frac12\sum_i d_i$ edges. In the notation of their theorem, each has probability
+    \[
+        \frac{1}{M(D,\mathbf d)}
+        =\frac{\exp(\sum_i d_i\beta_i)}{\prod_{ij\in D}(1+e^{\beta_i+\beta_j})}
+        =p^m q^{|E(D)|-m}.
+    \]
+    By Fourier inversion and their theorem,
+    \[
+        \frac{1}{(2\pi)^n}\int_{(-\pi,\pi]^n}F(\theta)\,d\theta
+        =\frac{N(D,\mathbf d)}{M(D,\mathbf d)}
+        =\frac{2\exp(K+O(n^{-4}))}{(2\pi\Lambda n)^{n/2}\sqrt{\det A}}.
+    \]
+    The result follows since $(\Lambda n)^n\det A=b^n\det U$.
+\end{proof}
+
+\section{The probability of a prescribed subgraph}\label{sec:prescription}
+
+Let $X$ be a graph on $[n]$ with $\Delta(X) \le 4$. Put $p=r/(n-1)$, $q=1-p$ and $w=1/(npq)$. Recall that
+\[
+    h_i=\deg_X(i),\qquad H_j=\frac{1}{n} \sum_i h_i^j,\qquad
+    \Xi(X)=\frac{1}{n} \sum_{ij \in X}(H_1-h_i)(H_1-h_j),
+\]
+where each edge is counted once. For a connected simple graph $F$ and nonnegative integers $b_v$, $v \in V(F)$, put
+\[
+    T_{F,\mathbf{b}}(X)=\frac{1}{n} \sum_{\phi:F \to X} \prod_{v \in V(F)}h_{\phi(v)}^{b_v}.
+\]
+We sum over all homomorphisms, allowing repeated images, and take $0^0=1$. In particular, $T_{K_1,(j)}(X)=H_j$.
+
+\begin{proposition}\label{prop:prescription}
+    Suppose that $nr$ is even, $\min(r,n-1-r) \ge r_0$ and $\Delta(X) \le 4$. Uniformly over $r$ and $X$,
+    \begin{equation}\label{pr:logratio}
+        E_r(X):=\log \frac{\P(X \subseteq G_{n,r})}{B_0(X)}
+        =wB_1(p,X)+w^2B_2(p,X)+O(w^4+w^2/n),
+    \end{equation}
+    where $B_0$ is given by \eqref{eq:Bzero}. For $i=1,2$, $B_i$ is $pq$ times a fixed polynomial in $p$ and finitely many $T_{F,\mathbf{b}}(X)$ with $|E(F)| \le i+1$. Moreover,
+    \begin{equation}\label{pr:first}
+        B_1(p,X)=pq \left(B_1^\circ(p,H_1,H_2,\ldots)+\Xi(X) \right),
+    \end{equation}
+    where $B_1^\circ$ is a polynomial in $p$ and finitely many degree moments. In particular, $E_r(X)=O(1/n+w^4)$.
+\end{proposition}
+
+\subsection{The ratio of degree probabilities}
+
+Choose each edge of $D=K_n-X$ independently with probability $p$. Let $P_X$ be the probability that each vertex $i$ has degree $g_i=r-h_i$. In $G(n,p)$, conditioning on the presence of $X$ leaves the edges of $D$ independent with probability $p$. Thus for $nr$ even,
+\[
+    P_r(X)=\P(X \subseteq G(n,p) \mid G(n,p) \text{ is } r \text{-regular})
+    =p^{|E(X)|} \frac{P_X}{P_{\varnothing}}.
+\]
+
+\begin{lemma}\label{lem:degreeprob}
+    Uniformly for $nr$ even, $\min(r,n-1-r) \ge n^{1/7}$ and $\Delta(X) \le 4$,
+    \begin{equation}\label{pr:raw}
+        \log \frac{P_X}{P_{\varnothing}}
+        =n \sum_{j \ge 1}w^j f_j(p,X)+\sum_{j \ge 0} w^j u_j(p,X)+O(n^{-3}),
+    \end{equation}
+    with fixed finite index ranges. Each $f_j/q$ is a fixed polynomial in $p$ and degree moments. Each $u_j$ is a fixed polynomial in $p$ and the $T_{F,\mathbf{b}}(X)$ with $|E(F)| \le j+1$. Moreover, $f_1/q$ is affine in $p$, $u_0$ is independent of $p$ and $u_1+q^2 \Xi(X)$ depends only on $p$ and degree moments.
+\end{lemma}
+
+\begin{proof}
+    Write $h=(h_1,\ldots,h_n)^{\mathsf{T}}$, $J=\one \one^{\mathsf{T}}$ and let $A_X,A_D$ be the adjacency matrices of $X,D$. Put
+    \[
+        S=2I+\diag(h)+A_X,\qquad U=\frac{Q(D)}{n}=I+\frac{J}{n}-\frac{S}{n}.
+    \]
+    By Fourier inversion, $P_X=(2 \pi)^{-n} \int_{(-\pi,\pi]^n}F(\theta) d \theta$ with $F$ as in Proposition~\ref{lem:factor}. Hence
+    \begin{equation}\label{pr:gaussian}
+        \log P_X=\log 2-\frac{n}{2} \log(2 \pi npq)
+        -\frac{1}{2} \log \det U+\sum_{j=1}^{a_0} \frac{\kappa_j(Z)}{j!}+O(n^{-4}),
+    \end{equation}
+    where $Y \sim N(0,wU^{-1})$ and
+    \[
+        Z=\ii q \sum_{i=1}^{n} h_i Y_i+
+        \sum_{a=3}^{\ell_0} \gamma_a \sum_{ij \in D}(Y_i+Y_j)^a,\qquad
+        \gamma_a=[z^a] \log(q+p e^{\ii z}).
+    \]
+    For $a \ge 2$, $\gamma_a$ is a polynomial in $p$ vanishing at zero and one, so $\gamma_a/(pq)$ is a polynomial.
+
+    Expand the cumulants in moments and apply Wick's formula in \eqref{pr:gaussian}. Join two monomial occurrences if a Gaussian pair has one factor in each. For a pairing with $k$ components, the coefficient in the joint cumulant is
+    \[
+        \sum_{\pi}(-1)^{|\pi|-1}(|\pi|-1)!
+        =[x]\sum_{\pi}x(x-1) \cdots(x-|\pi|+1)
+        =[x]x^k=\one_{\{k=1\}},
+    \]
+    where $\pi$ runs over the partitions of the $k$ components.
+
+    Fix a connected pairing with $t$ linear monomials and $\ell_a$ monomials of degree $a \ge 3$. Write $\ell=\sum_a \ell_a$ and let $v$ be the number of pairs. Each pair gives a covariance $w(U^{-1})_{ij}$. Since $2v=t+\sum_a a \ell_a$,
+    \[
+        w^v \prod_a \gamma_a^{\ell_a}
+        =\frac{w^d}{n^\ell} \prod_a \left(\frac{\gamma_a}{pq} \right)^{\ell_a},
+        \qquad d=v-\ell=\frac{t+\sum_a(a-2) \ell_a}{2} \ge \frac{t+\ell}{2}.
+    \]
+    Thus $d \ge 1$. The linear monomials give a factor $(\ii q)^t$ and one vertex of weight $h_i$ each. For each nonlinear monomial, use
+    \[
+        \frac{1}{n} \sum_{ij \in D}(Y_i+Y_j)^a
+        =\frac{1}{2} \sum_{i,j} \frac{(A_D)_{ij}}{n}
+          \sum_{k=0}^a \binom{a}{k}Y_i^kY_j^{a-k}.
+    \]
+    This gives two vertices joined by an edge of weight $(A_D)_{ij}/n$, even for $k=0,a$. Join the vertices carrying each Gaussian pair by an edge of weight $(U^{-1})_{ij}$. The resulting graph is connected since the two vertices of each nonlinear monomial are joined.
+
+    For a matrix $M$, let $\|M\|$ be the larger of its maximum absolute row and column sums. For any connected graph with a matrix $M_e$ on each edge and any spanning tree $T$,
+    \[
+        \sum_{(i_v)} \prod_{e=uv}|(M_e)_{i_u i_v}|
+        \le n \prod_{e \in T}\|M_e\|\prod_{e \notin T} \max_{i,j}|(M_e)_{ij}|
+        \le n \prod_e \|M_e\|,
+    \]
+    by summing from the leaves of $T$. Put
+    \[
+        R=\left(I+\frac{J}{n} \right)^{-1}=I-\frac{J}{2n},
+        \qquad U=\left(I+\frac{J}{n} \right) \left(I-\frac{RS}{n} \right).
+    \]
+    Since $\|R\|\le 3/2$ and $\|S\|\le 10$,
+    \[
+        U^{-1}=\sum_{j=0}^{3} \left(\frac{RS}{n} \right)^j R+O(n^{-4}),\qquad
+        \log \det U=\log 2-\sum_{j=1}^{3} \frac{1}{j} \tr \left(\left(\frac{RS}{n} \right)^j \right)+O(n^{-3}).
+    \]
+    The error in $U^{-1}$ is in the above norm. Since $\|A_D/n\|\le 1$ and $h_i \le 4$, truncation changes each connected sum by $O(n \cdot n^{-4})$.
+
+    Each matrix product replaces an edge by a path, with the summation indices as internal labels. Expand $R$, $S/n$ and $A_D/n=J/n-I/n-A_X/n$. The three factors
+    \[
+        \frac{I}{n},\qquad \frac{\diag(h)}{n},\qquad \frac{A_X}{n}
+    \]
+    have norm $O(1/n)$. We call these \textbf{sparse factors}. Terms with at least four sparse factors are $O(n^{-3})$ by the tree bound, also for a trace, where the graph is a cycle. For instance, taking $I$ from each $R$ and $A_X/n$ from each $S/n$ in the third trace gives
+    \[
+        \tr \left(\left(\frac{A_X}{n} \right)^3 \right)
+        =\frac{1}{n^3} \sum_{i,j,k}(A_X)_{ij}(A_X)_{jk}(A_X)_{ki}
+        =\frac{T_{K_3,\mathbf{0}}(X)}{n^2}
+        =(pq)^2w^2 T_{K_3,\mathbf{0}}(X).
+    \]
+
+    Take $d=0$ for a trace. In a term with $b$ sparse factors and $c$ factors $J/n$, take out $n^{-b-c}$. Identify indices joined by diagonal factors, retaining the degree weights, and delete the $c$ edges corresponding to $J$. This leaves $f \le c+1$ components. A loop of $A_X$ gives zero and repeated edges reduce to a single edge. Write $F^{(1)},\ldots,F^{(f)}$ for the resulting simple graphs and $\mathbf{b}_i$ for the degree exponents on $F^{(i)}$. Different components may use the same labels, so their sums factorise. Apart from a polynomial in $p$, the term is
+    \[
+        \frac{w^d}{n^{b+c}} \prod_{i=1}^f nT_{F^{(i)},\mathbf{b}_i}(X)
+        =\frac{w^d}{n^s} \prod_{i=1}^f T_{F^{(i)},\mathbf{b}_i}(X),
+        \qquad s=b+c-f \ge b-1.
+    \]
+    Only $A_X/n$ gives edges of the $F^{(i)}$. Thus for $s \ge 0$ and $j=d+s$,
+    \[
+        \frac{w^d}{n^s}=(pq)^s w^j,\qquad
+        \sum_i |E(F^{(i)})| \le b \le s+1=j+1-d
+        \le \begin{cases}
+            j+1 & \text{for a trace},\\
+            j & \text{for a cumulant}.
+        \end{cases}
+    \]
+    For $s=-1$, we have $w^d/n^s=nw^d$ and $b=0$. Every trace contains $S/n$, so only cumulants occur. With no sparse factors, all $F^{(i)}$ are single vertices. Terms with $t=0$ are independent of $X$ and cancel on subtracting $\log P_{\varnothing}$. The others contain $(\ii q)^t$. Collecting $s=-1$ in the $f_j$ and $s \ge 0$ in the $u_j$ gives \eqref{pr:raw}.
+
+    For $f_1$, we have $s=-1$, $d=1$ and $t>0$. The only possibilities for $(t,\ell_3,\ell_4,\ldots)$ are $(2,0,0,\ldots)$ and $(1,1,0,\ldots)$. Two degree weights give $H_2$ or $H_1^2$ and one gives $H_1$. Since $\gamma_3/(pq)=-\ii(1-2p)/6$, for some constants $\alpha,\beta,\delta$,
+    \[
+        f_1/q=q(\alpha H_2+\beta H_1^2)+\delta(1-2p)H_1.
+    \]
+    For $u_0$, only the first trace contributes, giving $u_0=\tr(\diag(h)+A_X)/(2n)=H_1/2$.
+
+    For $u_1$, a trace has at most two sparse factors. Two distinct edges in one component give an unweighted path $P_3$ of length two. A single edge can have at most one end with a degree weight. Both give degree moments, since
+    \[
+        T_{P_3,\mathbf{0}}(X)=\frac{1}{n} \sum_i h_i^2=H_2,\qquad
+        T_{K_2,(a,0)}(X)=\frac{1}{n} \sum_i h_i^a h_i=H_{a+1}.
+    \]
+    In a cumulant, $b \le 2-d$, so an edge requires $b=d=1$. To weight both ends we need $t=2$, whence $\ell=0$. The two linear monomials give
+    \[
+        -\frac{q^2 w}{2} h^{\mathsf{T}} U^{-1}h
+        =-\frac{q^2 w}{2} h^{\mathsf{T}} Rh
+        -\frac{q^2 w}{2n} h^{\mathsf{T}} RSRh+O(w/n),
+    \]
+    since the remaining terms are $O(wn \cdot n^{-2})$. As $Rh=h-H_1 \one/2$ and $A_X \one=h$, the only part of $u_1$ depending on how vertices of given degrees are joined is
+    \[
+        -\frac{q^2}{2n}h^{\mathsf{T}}A_Xh
+        =-\frac{q^2}{n} \sum_{ij \in X} h_i h_j
+        =-q^2 \left(\Xi(X)+H_1H_2-\frac{H_1^3}{2} \right).
+    \]
+    Thus $u_1+q^2 \Xi(X)$ depends only on $p$ and degree moments.
+\end{proof}
+
+The term $-q \sum_{ij \in X} h_i h_j/(pn^2)$ in $\log(P_X/P_{\varnothing})$ also occurs in McKay~\cite[Corollary~2.2]{McKayDense}. For fixed $p$ and bounded degrees, it is $O(n^{-1})$, smaller than the error allowed there.
+
+\subsection{Comparison with the sparse estimates}
+
+\begin{proof}[Proof of Proposition~\ref{prop:prescription}]
+    By the conditional probability formula,
+    \[
+        E_r(X)=\log \frac{P_X}{P_{\varnothing}}-\Lambda,\qquad
+        \Lambda=\log B_0(X)-|E(X)|\log p.
+    \]
+    The vertex factorials give
+    \[
+        \sum_{i=1}^{n} \log \frac{r!}{g_i!}
+        =nH_1 \log r+\sum_{i=1}^{n} \sum_{a=0}^{h_i-1} \log \left(1-\frac{a}{r} \right).
+    \]
+    For even $s$, Stirling's formula gives
+    \[
+        \log M(s)=\frac{s}{2}(\log s-1)+\frac{\log 2}{2}-\frac{1}{12s}+O(s^{-3}).
+    \]
+    Since $L=n(r-H_1)$,
+    \[
+        \begin{aligned}
+            \log \frac{M(L)}{M(nr)}
+            &=-|E(X)| \log(nr)+\frac{nr}{2} \left[\left(1-\frac{H_1}{r} \right)
+                \log \left(1-\frac{H_1}{r} \right)+\frac{H_1}{r} \right]\\
+            &\quad -\frac{1}{12nr} \left[\left(1-\frac{H_1}{r} \right)^{-1}-1 \right]+O(n^{-3}).
+        \end{aligned}
+    \]
+    Also, $|E(X)|=nH_1/2$ and $r=p(n-1)$ give
+    \[
+        nH_1 \log r-|E(X)|\big(\log(nr)+\log p \big)=\frac{nH_1}{2} \log \left(1-\frac{1}{n} \right).
+    \]
+    Write $V=H_2-H_1^2$ and $\bar{g}=r-H_1$. For $r>4$, expand the logarithms and add the exponent from \eqref{eq:exponent}. We obtain
+    \[
+        \begin{aligned}
+            \Lambda
+            &=n \left[\frac{H_1}{2} \log \left(1-\frac{1}{n} \right)
+               -\sum_{j \ge 1} \frac{1}{jr^j} \left(\frac{1}{n} \sum_i \sum_{a=0}^{h_i-1}a^j
+                 -\frac{H_1^{j+1}}{2(j+1)} \right) \right]\\
+            &\quad +\frac{H_2}{2}-\frac{H_1^2}{4}-\frac{\Xi(X)}{\bar{g}}
+               -\frac{V^2}{4 \bar{g}^2}-\frac{1}{12nr} \left[\left(1-\frac{H_1}{r} \right)^{-1}-1 \right]+O(n^{-3}).
+        \end{aligned}
+    \]
+    In particular, the coefficient of $n/r$ from the vertex factorials and the pairing count is
+    \[
+        D_2=-\frac{1}{n} \sum_i \binom{h_i}{2}+\frac{H_1^2}{4}
+            =-\frac{H_2-H_1}{2}+\frac{H_1^2}{4}.
+    \]
+    Since
+    \[
+        \frac{1}{n}=pqw,\qquad
+        \frac{1}{r}=\frac{qw}{1-pqw},\qquad
+        \frac{1}{\bar{g}}=\frac{qw}{1-(p+H_1)qw}
+    \]
+    the term in $nw$ and the constant term give
+    \[
+        \Lambda=nw \left(qD_2-\frac{pqH_1}{2} \right)+\frac{H_2}{2}-\frac{H_1^2}{4}
+          +O \left(\frac{n}{r^2}+\frac{1}{r}+\frac{1}{n} \right)
+        =\frac{q}{p}D_2+O \left(\frac{n}{r^2} \right).
+    \]
+
+    Suppose now that $\min(r,n-1-r) \ge n^{1/7}$. At $r \asymp n^{1/7}$, we have $r^3/n \asymp w^4$ and $nw^{11} \asymp w^4$. In the expansion of $\Lambda$, we therefore take the bracket multiplied by $n$ through degree ten in $w$ and the other terms through degree three. Since $h_i \le 4$ and $nw^7=O(1)$, the Taylor remainders are $O(nw^{11}+w^4)=O(w^4)$. We keep the $O(n^{-3})$ remainder from Stirling's formula separately. Every coefficient in the bracket has a factor $q$ and uses only degree moments, as $\sum_{a=0}^{h_i-1}a^j$ is a polynomial in $h_i$. Also,
+    \[
+        \Xi(X)=\frac{1}{2} T_{K_2,(1,1)}(X)-H_1H_2+\frac{H_1^3}{2}.
+    \]
+    Subtracting the expansion of $\Lambda$ from the estimate in Lemma~\ref{lem:degreeprob} gives
+    \begin{equation}\label{pr:beforedivision}
+        E_r(X)=nq \sum_{j=1}^{10} w^j L_j(p,X)+\sum_{i=0}^3 w^i G_i(p,X)+O(w^4+n^{-3}),
+    \end{equation}
+    where $L_j$ is a polynomial in $p$ and degree moments and $G_i$ is a polynomial in $p$ and the $T_{F,\mathbf{b}}(X)$ with $|E(F)|\le i+1$. Here we used the uniform bound
+    \[
+        T_{F,\mathbf{b}}(X) \le \frac{1}{n} \cdot n4^{|V(F)|-1} \cdot 4^{\sum_v b_v},
+    \]
+    obtained by summing along a spanning tree of $F$.
+
+    Write $L_j(p,X)=L_j(0,X)+p A_j(p,X)$ and $C_i=G_i+A_{i+1}$. Since $nqpw=1$ and $w^{j-1}A_j=O(w^4)$ for $j \ge 5$, we can absorb the terms containing $A_j$ into the second sum or the error in \eqref{pr:beforedivision}. This gives
+    \[
+        E_r(X)=nq \sum_{j=1}^{10} w^j L_j(0,X)+\sum_{i=0}^3 w^i C_i(p,X)+O(w^4+n^{-3}).
+    \]
+    In particular,
+    \[
+        L_1=\frac{f_1}{q}-D_2+\frac{pH_1}{2},\qquad
+        G_0=u_0-\frac{H_2}{2}+\frac{H_1^2}{4}.
+    \]
+    Thus $L_1$ is affine in $p$ and $G_0$ is independent of $p$, so $C_0=G_0+A_1$ is independent of $p$. The only term of $\Lambda$ depending on how vertices of given degrees are joined is $-\Xi(X)/\bar{g}$. Since $1/\bar{g}=qw+O(w^2)$ and $A_2$ uses only degree moments, the coefficient of $\Xi(X)$ in $C_1$ is $-q^2+q=pq$.
+
+    Fix $X$ and let $X_N$ be the disjoint union of $N/n$ copies of $X$, with $N \to \infty$ through multiples of $n$. The image of each connected $F$ lies in one copy, so
+    \[
+        T_{F,\mathbf{b}}(X_N)=\frac{1}{N} \cdot \frac{N}{n} \cdot nT_{F,\mathbf{b}}(X)=T_{F,\mathbf{b}}(X).
+    \]
+    Use $N$ in place of $n$ in $p,q,w$. For $c=1,2$, take $r=2 \lceil cN^{1/7}/2 \rceil$. Then
+    \[
+        w \sim c^{-1}N^{-1/7},\qquad
+        \frac{Nqw^j}{w^{j-7}}=Nqw^7 \to c^{-7},\qquad
+        p=O(w^6).
+    \]
+    We have $E_r(X_N)=O(r^3/N)=O(w^4)$ by Lemma~\ref{lem:sparseprob}. Since $C_i(p,X)=C_i(0,X)+O(p)$, putting $C_i=0$ for $i<0$ gives
+    \[
+        \sum_{j=1}^{10} w^{j-7} \left(Nqw^7 L_j(0,X)+C_{j-7}(0,X) \right)=O(w^4).
+    \]
+    Suppose $j$ is the least index with $(L_j(0,X),C_{j-7}(0,X)) \ne(0,0)$. After division by $w^{j-7}$, all later terms tend to zero and the error is $O(w^{11-j})=o(1)$. Taking limits gives
+    \[
+        L_j(0,X)+C_{j-7}(0,X)=2^{-7}L_j(0,X)+C_{j-7}(0,X)=0,
+    \]
+    a contradiction. Hence $L_j(0,X)=C_i(0,X)=0$ for $1 \le j \le 10$ and $0 \le i \le 3$. As $C_0$ is independent of $p$, it vanishes identically. Thus for $\min(r,n-1-r) \ge n^{1/7}$,
+    \[
+        E_r(X)=wC_1(p,X)+w^2 C_2(p,X)+w^3 C_3(p,X)+O(w^4+n^{-3}).
+    \]
+
+    The estimate for $\Lambda$ holds also when the complementary degree satisfies $4<n-1-r \le n^{1/5}$, since it did not use the degree integral. In this range $r \sim n$ and $|E(X)|\le 2n$, so
+    \[
+        \begin{aligned}
+            \Lambda&=\frac{q}{p}D_2+O(n^{-1}),\qquad
+            \log p=-\frac{n-1-r}{n}+O \left(\frac{(n-1-r)^2}{n^2} \right),\\
+            \log B_0(X)&=-\frac{(n-1-r)|E(X)|}{n}+O \left(\frac{(n-1-r)^2}{n} \right).
+        \end{aligned}
+    \]
+    Hence $E_r(X)=O((n-1-r)^3/n)$ by Lemma~\ref{lem:sparseprob}.
+
+    Use the same $X_N$ with $r=N-1-2 \lceil N^{1/7}/2 \rceil$. Then $Nr$ is even, $q=O(w^6)$ and $E_r(X_N)=O(w^4)$. Since $C_i(p,X)=C_i(1,X)+O(q)$,
+    \[
+        wC_1(1,X)+w^2 C_2(1,X)+w^3 C_3(1,X)=O(w^4).
+    \]
+    Dividing successively by $w,w^2,w^3$ and taking limits gives $C_i(1,X)=0$ for $i=1,2,3$.
+
+    On dividing $C_i$ by $p(1-p)$, the remainder is affine in $p$. Thus for $i=1,2,3$,
+    \[
+        C_i(p,X)=pq \widetilde{C}_i(p,X)+qC_i(0,X)+pC_i(1,X)=pq \widetilde{C}_i(p,X),
+    \]
+    where $\widetilde{C}_i$ is a polynomial in $p$ and the same bounded statistics. In particular,
+    \[
+        w^3 C_3(p,X)=O(pqw^3)=O(w^2/n),\qquad n^{-3} \le w^2/n.
+    \]
+    For $\min(r,n-1-r) \ge n^{1/7}$, taking $B_i=C_i$ for $i=1,2$ proves \eqref{pr:logratio}. Applying the same division to $C_1-pq \Xi(X)$, which uses only $p$ and degree moments, gives \eqref{pr:first}.
+
+    Finally, for $r_0 \le u=\min(r,n-1-r)<n^{1/7}$, we have $npq \asymp u$ and $u^7 \le n$. Hence the two sparse estimates give
+    \[
+        E_r(X)=O(u^3/n)=O(w^4),\qquad
+        wB_1+w^2B_2=O(1/n)=O(w^4).
+    \]
+    This proves \eqref{pr:logratio}. Since $B_i=O(pq)$, we get $E_r(X)=O(1/n+w^4)$.
+\end{proof}
+
+At fixed $p \in(0,1)$, $w^2/n=pqw^3$ has order $w^3$. For $r \to \infty$ and $r=o(n)$, we have $w^4+w^2/n=(w+pq)w^3=o(w^3)$.
+
+\section{Averaging over the common paths}\label{sec:average}
+
+Let $p=r/(n-1)$, $q=1-p$ and $w=1/(npq)$. With $B_1,B_2$ as in Proposition~\ref{prop:prescription}, put
+\[
+    B(X)=B_0(X) \exp \left(wB_1(p,X)+w^2B_2(p,X) \right).
+\]
+
+\begin{proposition}\label{prop:average}
+    Let $C,D$ be independent uniform Hamilton cycles of $K_n$. Uniformly for $nr$ even and $\min(r,n-1-r) \ge r_0$,
+    \begin{equation}\label{eq:average}
+        \E_{C,D} \frac{B(C \cup D)}{B(C)^2}
+        =1+c_1(p)w+c_2(p)w^2+\frac{c_*}{r^3}+O \left(w^4+\frac{w^2}{n} \right),
+    \end{equation}
+    where $c_1,c_2$ are polynomials in $p$ and $c_*$ is a constant.
+\end{proposition}
+
+We return to the words on $C$ in Section~\ref{sec:paths}. For a word $\omega$ with $m=nx>0$, prescribe the $k=ns$ edges marked $\Sh$ and join the $m$ blocks at random to obtain $D$. On $I=1$, the word gives the exact intersection, so
+\[
+    |E(C) \cap E(D)|=k,\qquad J=E(D) \setminus E(C),\qquad \bar{g}=r-2-2x.
+\]
+For a function $f$ of the ordered pair $(C,D)$, write
+\[
+    \langle f \rangle=\E_C \sum_{\omega:x \ge 1/2} W(\omega) \E_\omega[I f(C,D)].
+\]
+Here $C$ is uniform, $\E_\omega$ averages over the cyclic order of the blocks and the orientations of the nontrivial paths, and $W$ is the unnormalised weight in \eqref{eq:W}. We may include $\omega,J$ as arguments of $f$. If $f$ is invariant under relabelling, we may fix $C$.
+
+Take $r_0$ sufficiently large. We use $\tau$ as a variable near zero. For the degrees in Proposition~\ref{prop:average}, we take
+\[
+    \tau=\frac{1}{r}=\frac{qw}{1-1/n},\qquad \alpha=1-2 \tau.
+\]
+Then $w$ and $\tau$ are uniformly small. Put
+\[
+    T_j=B_j(p,C \cup D)-2B_j(p,C) \quad (j=1,2),\qquad
+    \xi=-Q+wT_1+w^2T_2,
+\]
+where $Q$ is given by \eqref{eq:Q}.
+
+\begin{lemma}\label{lem:off}
+    Under the hypotheses of Proposition~\ref{prop:average}, for some absolute $c>0$,
+    \begin{equation}\label{eq:off}
+        \E_{C,D} \frac{B(C \cup D)}{B(C)^2}
+        =\left \langle e^\xi \right \rangle+O(e^{-cn}).
+    \end{equation}
+\end{lemma}
+
+\begin{proof}
+    Multiplying the weight of each pair by $e^{wT_1+w^2T_2}$ in the count of Lemma~\ref{lem:word-sum} gives
+    \[
+        \E_{C,D} \frac{B(C \cup D)}{B(C)^2}
+        =\frac{2}{(n-1)!B(C)}
+          +\sum_{\omega:m>0}W(\omega) \E_\omega[I e^\xi].
+    \]
+    Since $Q,T_1,T_2=O(1)$, the diagonal term and the sum over $0<x<1/2$ are exponentially small by Lemmas~\ref{lem:word-sum} and~\ref{lem:wordtail}.
+\end{proof}
+
+\subsection{Moments of local averages}\label{sec:letters}
+
+Fix $l \ge 1$ and a vector $\mathbf{u}$ of functions on words of length $l$. Put
+\[
+    \bar{\mathbf{u}}=\frac{1}{n} \sum_{i=1}^{n} \mathbf{u}(\omega_{i-l+1},\ldots,\omega_i),
+    \qquad \mathbf{u}_0=\mathbf{u}(\U,\ldots,\U).
+\]
+We call the entries of $\bar{\mathbf{u}}$ \textbf{local averages}. Take $u_1(v)=\one_{\{v_l=\Sh\}}$, so $\bar{u}_1=s=k/n$. At most $lk$ windows contain an $\Sh$, whence $\|\bar{\mathbf{u}}-\mathbf{u}_0\|_\infty=O(s)$.
+
+Regard the transition matrix $P$ of Section~\ref{sec:paths} as a function of $\tau$, taking its limit at zero. Its second eigenvalue is $\rho=-\tau/(1-\tau)$. Index $P_{\mathbf{t}}$ by words of length $l$. For $v=(v_1,\ldots,v_l)$, put
+\[
+    (P_{\mathbf{t}})_{v,v'}=
+    \begin{cases}
+        P_{v_l j} \exp \left(\mathbf{t}^{\mathsf{T}} \mathbf{u}(v') \right)
+            &\text{if } v'=(v_2,\ldots,v_l,j),\\
+        0 &\text{otherwise}.
+    \end{cases}
+\]
+
+\begin{lemma}\label{lem:moments}
+    In a complex neighbourhood of $[0,1/r_0]\times\{\mathbf{0}\}$ in $(\tau,\mathbf{t})$, the eigenvalue of $P_{\mathbf{t}}$ equal to $1$ at $\mathbf{t}=\mathbf{0}$ has an analytic logarithm $\psi(\tau,\mathbf{t})$. With $\partial_i=\partial/\partial t_i$,
+    \[
+        \log \tr(P_{\mathbf{t}}^n)=n \psi(\tau,\mathbf{t})+O(2^{-n}),\qquad
+        \psi(\tau,\mathbf{0})=0,\qquad \partial_1 \psi(\tau,\mathbf{0})=2 \tau.
+    \]
+    Both logarithms are analytic and vanish at $(0,\mathbf{0})$. The error bound holds for derivatives of each fixed order in a smaller neighbourhood.
+
+    For real $\tau\in[0,1/r_0]$ and $j \ge 1$, the joint cumulants under $\nu/(1+\rho^n)$ satisfy
+    \[
+        \begin{aligned}
+            \kappa(\bar{u}_{i_1},\ldots,\bar{u}_{i_j})
+            &=n^{-j} \left.\partial_{i_1} \cdots \partial_{i_j} \log \tr(P_{\mathbf{t}}^n) \right|_{\mathbf{t}=\mathbf{0}}\\
+            &=n^{1-j} \partial_{i_1} \cdots \partial_{i_j} \psi(\tau,\mathbf{0})+O(2^{-n}),
+        \end{aligned}
+    \]
+    where the derivative of $\psi$ is $O(\tau)$ for $j \ge 2$. For $r_0 \le r \le n-1$ with $nr$ even, $\tau=1/r$, $Z=\sqrt{n}(s-2 \tau)$ and each fixed positive integer $j$,
+    \begin{equation}\label{eq:rare}
+        \sum_\omega \nu(\omega)|Z|^{2j}=O(\tau^j),\qquad
+        \sum_\omega \nu(\omega)s^j=O(\tau^j),\qquad
+        \sum_{\omega:x \ge 1/2} W(\omega)s^j=O(\tau^j).
+    \end{equation}
+\end{lemma}
+
+\begin{proof}
+    Closed walks with a specified initial position correspond to indexed cyclic words, so
+    \[
+        \sum_\omega \nu(\omega) \exp \left(n \mathbf{t}^{\mathsf{T}} \bar{\mathbf{u}} \right)
+        =\tr(P_{\mathbf{t}}^n).
+    \]
+    After $l$ steps with $\mathbf{t}=\mathbf{0}$, the distribution of the window depends only on the last initial letter. Thus $P_{\mathbf{0}}^l$ maps into the space of functions of the last letter, on which $P_{\mathbf{0}}$ acts as $P$. The only possible nonzero eigenvalues are $1$ and $\rho$, with $1$ simple.
+
+    By the implicit function theorem and compactness, the simple eigenvalue continues analytically as $e^{\psi(\tau,\mathbf{t})}$ near $[0,1/r_0]\times\{\mathbf{0}\}$, with $\psi(\tau,\mathbf{0})=0$. Since $|\rho|<1/2$, we may choose this neighbourhood, depending on $\mathbf{u}$, so that the remaining eigenvalues have at most half its modulus. Hence
+    \[
+        \tr(P_{\mathbf{t}}^n)=e^{n \psi(\tau,\mathbf{t})}(1+O(2^{-n})).
+    \]
+    At $\tau=0$, every step appends $\U$, so the only nonzero eigenvalue is $\exp(\mathbf{t}^{\mathsf{T}} \mathbf{u}_0)$. Taking the logarithm vanishing at $(0,\mathbf{0})$ and applying Cauchy's estimate gives the trace estimate and its derivatives. The normalising factor $1+\rho^n$ is independent of $\mathbf{t}$, giving the cumulant formula. The stationary probability of $\Sh$ gives $\partial_1 \psi(\tau,\mathbf{0})=1-\alpha=2 \tau$. Derivatives of order at least two in $\mathbf{t}$ are $O(\tau)$ since $\psi(0,\mathbf{t})=\mathbf{t}^{\mathsf{T}} \mathbf{u}_0$.
+
+    Under the normalised law $\nu/(1+\rho^n)$, a singleton in the moment--cumulant formula for $Z^{2j}$ contributes an exponentially small term. For a partition $\pi$ into $b$ blocks of size at least two,
+    \[
+        \prod_{A \in \pi} \kappa_{|A|}(Z)
+        =\prod_{A \in \pi} O \left(n^{1-|A|/2} \tau \right)
+        =O \left(n^{b-j} \tau^b \right)=O(\tau^j)
+    \]
+    since $b \le j$ and $n \tau \ge 1$. As $\sum_\omega \nu(\omega)=1+\rho^n$, this gives the first bound in \eqref{eq:rare}. Using $s=2 \tau+Z/\sqrt{n}$ and Cauchy--Schwarz, we get
+    \[
+        \begin{aligned}
+            \sum_\omega \nu(\omega)s^j
+            &\ll \tau^j+n^{-j/2} \left(\sum_\omega \nu(\omega)|Z|^{2j} \right)^{1/2}
+             =O(\tau^j),\\
+            \sum_{\omega:x \ge 1/2}W(\omega)s^j
+            &\ll \left(\sum_\omega \nu(\omega)e^{4Z^2}
+                       \sum_\omega \nu(\omega)s^{2j} \right)^{1/2}
+             =O(\tau^j),
+        \end{aligned}
+    \]
+    where the second estimate uses \eqref{eq:tilt}, \eqref{eq:F} and \eqref{eq:tail}.
+\end{proof}
+
+\subsection{The effect of the joins on the exponent}
+
+On $I=1$, the word determines $\Xi_{C \setminus D}$. The joins determine $\Xi_J=\Xi_{D \setminus C}$ in \eqref{eq:Q}.
+
+\begin{lemma}\label{lem:swap}
+    For any function $f$ of the ordered pair $(C,D)$,
+    \[
+        \langle f(C,D) \rangle=\langle f(D,C) \rangle.
+    \]
+    Suppose that $u$ and $\Delta$ are bounded real-valued functions on the pairs counted in $\langle \cdot \rangle$, with
+    \[
+        u(D,C)=u(C,D),\qquad \Delta(D,C)=-\Delta(C,D).
+    \]
+    Then
+    \begin{equation}\label{eq:swap}
+        \langle e^{u+\Delta} \rangle-\langle e^u \rangle
+        =\left \langle e^u \left(\frac{e^\Delta+e^{-\Delta}}{2}-1 \right) \right \rangle
+        =O \left(\langle \Delta^2 \rangle \right).
+    \end{equation}
+\end{lemma}
+
+\begin{proof}
+    For fixed $C$, each $D$ with $|E(C) \cap E(D)|\le n/2$ occurs only for its exact word $\omega$. Dividing $W(\omega)$ by the number of completions and then by the uniform probability $2/(n-1)!$ gives
+    \[
+        \frac{W(\omega)(n-1)!}{2^h(m-1)!}
+        =e^Q \frac{B_0(C \cup D)}{B_0(C)^2}
+    \]
+    by Lemma~\ref{lem:completion} and the proof of Lemma~\ref{lem:word-sum}. This weight is symmetric since $B_0(C)=B_0(D)$ and
+    \[
+        Q=A(g,C \cup D)-A((r-2) \one,C)-A((r-2) \one,D)+A(r \one,\varnothing).
+    \]
+    Thus the two orders have equal weight after summing over the words. Averaging them and using $e^u=O(1)$ and $e^\Delta+e^{-\Delta}-2=O(\Delta^2)$ gives \eqref{eq:swap}.
+\end{proof}
+
+For each word, put
+\[
+    T(\omega)=\frac{1}{n} \sum_{i=1}^n U_i \delta_i \delta_{i+1},\qquad
+    \delta_i=2x-z_i,\qquad z_i=U_{i-1}+U_i.
+\]
+With $h_i=2+z_i$, put
+\[
+    \begin{aligned}
+        \widehat{Q}
+        &=1-2x-x^2-\frac{V}{2}+\frac{V^2}{4 \bar{g}^2}
+           +\frac{\Xi_C+T(\omega)}{\bar{g}},\\
+        \widehat{T}_1
+        &=pq \left(B_1^\circ(p,H_1,H_2,\ldots)+\Xi_C+T(\omega) \right)-2B_1(p,C).
+    \end{aligned}
+\]
+Both are defined before choosing the joins.
+
+\begin{lemma}\label{lem:joins}
+    There is a polynomial $\widehat{T}_2$ in $p$, divisible by $pq$, such that
+    \[
+        \langle e^\xi \rangle=\langle e^{\widehat{\xi}} \rangle
+            +O \left(w^4+\frac{w^2}{n} \right),\qquad
+        \widehat{\xi}=-\widehat{Q}+w \widehat{T}_1+w^2 \widehat{T}_2.
+    \]
+\end{lemma}
+
+\begin{proof}
+    On $I=1$, put $X=C \cup D$. Then $H_1-h_i=\delta_i$, $T(\omega)=\Xi_{C \setminus D}$ and $\Xi(X)=\Xi_C+\Xi_{D \setminus C}$. Here $\Xi_C$ uses the degrees in $X$, whereas $\Xi(C)=0$. Since $wpq=1/n$,
+    \[
+        \begin{aligned}
+            \Delta&=(-\widehat{Q}+w \widehat{T}_1+w^2T_2)-\xi\\
+            &=\left(\frac{1}{n}-\frac{1}{\bar{g}} \right)
+                 \left(\Xi_{C \setminus D}-\Xi_{D \setminus C} \right)
+        \end{aligned}
+    \]
+    by \eqref{eq:Q} and \eqref{pr:first}. Interchanging $C,D$ preserves $\xi$ and reverses the sign of $\Delta$. Since $\delta_i=(1-U_{i-1})+(1-U_i)-2s$,
+    \[
+        \sum_i|\delta_i|\le 4k,\qquad
+        |\Xi_{C \setminus D}|+|\Xi_{D \setminus C}|
+        \ll \frac{1}{n} \sum_i|\delta_i|\ll s
+    \]
+    as each cycle has degree two and $|\delta_i|\le 2$. Thus $\Delta=O(s/r)$ since $1/n \le 1/r$ and $1/\bar{g}=O(1/r)$. Both exponents are bounded and $I \le 1$, so
+    \[
+        \left|\langle e^{\xi+\Delta} \rangle-\langle e^\xi \rangle \right|
+        \ll \langle \Delta^2 \rangle
+        \ll \frac{1}{r^2} \sum_{\omega:x \ge 1/2}W(\omega)s^2
+        =O(r^{-4})
+    \]
+    by \eqref{eq:swap} and \eqref{eq:rare}.
+
+    The connected graphs in $B_2$ are trees and triangles by Proposition~\ref{prop:prescription}. For a tree $F$, fix a root. All but $O(k)$ root images in $X$ are farther than $|E(F)|$ from every vertex of degree less than four. For each such image there are four choices for the image of each child, since images may repeat, and the degree weights are $4^{b_v}$. Each exceptional root image gives a bounded sum. Hence
+    \[
+        T_{F,\mathbf{b}}(X)=4^{|E(F)|+\sum_v b_v}+O(s),\qquad
+        T_{F,\mathbf{b}}(C)=2^{|E(F)|+\sum_v b_v}.
+    \]
+
+    Every triangle in $X$ uses two consecutive edges of one cycle and a third edge of the other. For two consecutive edges of $C$, the closing edge must be a join. Before imposing $I=1$, its probability is zero for ends in the same block and at most $2/(m-1)$ otherwise, since the blocks must be consecutive. Triangles with two edges of $D$ give the same bound after averaging by Lemma~\ref{lem:swap}. Each triangle gives six homomorphisms with bounded degree weights, so
+    \[
+        T_{K_3,\mathbf{b}}(C)=0,\qquad
+        \langle T_{K_3,\mathbf{b}}(X) \rangle
+        \ll \sum_{\omega:x \ge 1/2} W(\omega) \frac{1}{n} \cdot n \frac{2}{m-1}
+        =O(1/n)
+    \]
+    by \eqref{eq:total}.
+
+    In $T_2$, replace each tree statistic of $X$ by $4^{|E(F)|+\sum_v b_v}$ and each triangle statistic by zero. The resulting polynomial $\widehat{T}_2$ retains the factor $pq$ of $B_2$. All the statistics are bounded, so
+    \[
+        \langle |T_2-\widehat{T}_2|\rangle
+        \ll pq \left(\langle s \rangle+\frac{1}{n} \right)
+        \ll pq \left(\frac{1}{r}+\frac{1}{n} \right)
+    \]
+    by \eqref{eq:rare}. Since $w^2pq=w/n$ and $1/r \le 2w$,
+    \[
+        \left|\langle e^{\widehat{\xi}} \rangle-\langle e^{\xi+\Delta} \rangle \right|
+        \ll w^2 \langle |T_2-\widehat{T}_2|\rangle
+        \ll \frac{w}{n} \left(\frac{1}{r}+\frac{1}{n} \right)
+        =O \left(\frac{w^2}{n} \right).
+    \]
+    Adding the two errors proves the lemma.
+\end{proof}
+
+\subsection{Excluding further common edges}\label{sec:exclusion}
+
+For the all-$\U$ word, excluding further common edges is the circular dinner table problem of Aspvall and Liang, discussed by Tauraso~\cite[Sections~1--2]{Tauraso}. For linear orders, da Silva, Jamshidpey and Sankoff~\cite[(11) and Theorem~5]{DJS} count permutations with prescribed common adjacencies. For a related expansion counting adjacencies preserved by a uniform bijection between two path forests, see~\cite[Part~IV]{PathForests}. Here two blocks may be consecutive in the cyclic order without the prescribed ends meeting.
+
+Identify position $i$ with the edge from $i$ to $i+1$ on $C$. Take $l=5$ and include the frequencies of all five-letter strings in $\bar{\mathbf{u}}$ and put
+\[
+    S_i=1-U_i,\qquad \eta_i=U_i2^{1-S_{i-1}-S_{i+1}}.
+\]
+
+\begin{lemma}\label{lem:avoidance}
+    There is a function $A(y,\bar{\mathbf{u}})$ analytic in $y$ and the local averages near $y=0$ for $s \le 1/2$ such that, uniformly for $m \ge n/2$,
+    \[
+        \P_\omega(I=1)=A(1/n,\bar{\mathbf{u}})+O(n^{-3}),\qquad
+        A(0,\bar{\mathbf{u}})=\exp \left(-\frac{1}{m} \sum_i \eta_i \right).
+    \]
+    In particular, $A(0,\mathbf{u}_0)=e^{-2}$.
+\end{lemma}
+
+\begin{proof}
+    Here $J$ is the set of joining edges before we impose $I=1$. For $Y \subseteq[n]$, let $e(Y)$ count the pairs of cyclically consecutive positions in $Y$. Suppose first that $Y$ consists of $j<m$ positions marked $\U$. The number of nontrivial paths in a proper subset of $C$ is the number of selected edges less the number of adjacent selected pairs. Adjoining $Y$ therefore changes $h$ by
+    \[
+        \Delta h=\sum_{i \in Y}(1-S_{i-1}-S_{i+1})-e(Y).
+    \]
+    The number of blocks falls from $m$ to $m-j$. Dividing the two counts in Lemma~\ref{lem:completion} gives
+    \begin{equation}\label{eq:adjacent}
+        \P_\omega(Y \subseteq J)
+        =\frac{2^{h+\Delta h}(m-j-1)!}{2^h(m-1)!}
+        =\frac{2^{-e(Y)} \prod_{i \in Y} \eta_i}{(m-1)_j},
+        \qquad (m-1)_j=\prod_{i=1}^j(m-i).
+    \end{equation}
+    Since $\eta_i=0$ at every $\Sh$, put
+    \[
+        L(v)=\sum_{Y \subseteq[n]}v^{|Y|}2^{-e(Y)} \prod_{i \in Y} \eta_i,
+        \qquad \Theta=z \frac{d}{dz}.
+    \]
+    The probability $\P_\omega(I=1)$ lies between the two Bonferroni sums
+    \[
+        \sum_{j=0}^t(-1)^j \frac{[v^j]L(v)}{m^j} \frac{m^j}{(m-1)_j}
+        \qquad (t=\lceil \log n \rceil,\lceil \log n \rceil+1)
+    \]
+    by \eqref{eq:adjacent}. For $j \le \lceil \log n \rceil+1$, expanding $-\sum_{i=1}^j \log(1-i/m)$ and exponentiating gives
+    \[
+        \begin{aligned}
+            \frac{m^j}{(m-1)_j}
+            &=1+\frac{P_1(j)}{m}+\frac{P_2(j)}{m^2}
+                 +O \left(\frac{(1+j)^6}{m^3} \right),\\
+            P_1(j)&=\sum_{i=1}^j i,\qquad
+            P_2(j)=\frac{1}{2} \left(P_1(j)^2+\sum_{i=1}^j i^2 \right).
+        \end{aligned}
+    \]
+    As $[v^j]L(v) \le(2m)^j/j!$, the errors sum to $O(n^{-3})$ and the tails added by extending the polynomial sums to all $j$ are smaller than any fixed inverse power of $n$. Since $\Theta z^j=jz^j$,
+    \begin{equation}\label{eq:avoid}
+        \P_\omega(I=1)=
+           \left[\left(1+\frac{P_1(\Theta)}{m}+\frac{P_2(\Theta)}{m^2} \right)
+                 L(z/m) \right]_{z=-1}+O(n^{-3}).
+    \end{equation}
+
+    For $|z|\le 2$, put $a_i=z \eta_i/m=O(1/n)$. For every integer $e \ge 0$, Taylor's formula gives
+    \[
+        2^{-e}=1-\frac{e}{2}+\frac{1}{4} \binom{e}{2}
+                       +O \left(\binom{e}{3} \right).
+    \]
+    Three distinct adjacencies in $c$ runs use $3+c$ positions and can be placed in $O(n^c)$ ways. For each fixed set $S$ of positions,
+    \[
+        \sum_{Y \supseteq S} \prod_{i \in Y}|a_i|
+        =\prod_{i \in S}|a_i|\prod_{i \notin S}(1+|a_i|)
+        =O(n^{-|S|}).
+    \]
+    Thus the total error from the triples is $O(\sum_{c=1}^3 n^c n^{-3-c})=O(n^{-3})$.
+
+    Put
+    \[
+        L_0=\prod_i(1+a_i),\qquad b_i=\frac{a_i}{1+a_i},\qquad
+        J_2=\sum_i b_i b_{i+1},\qquad J_3=\sum_i b_i b_{i+1}b_{i+2}.
+    \]
+    Since $\sum_{Y \supseteq S} \prod_{i \in Y}a_i=L_0 \prod_{i \in S}b_i$, summing over one adjacency and over pairs gives
+    \[
+        \begin{aligned}
+            \sum_Y e(Y) \prod_{i \in Y}a_i&=L_0 J_2,\\
+            \sum_Y \binom{e(Y)}{2} \prod_{i \in Y}a_i
+            &=L_0 \left(J_3+\frac{J_2^2}{2} \right)+O(n^{-3}).
+        \end{aligned}
+    \]
+    Here $J_3$ counts pairs meeting at a position. For disjoint pairs, the $O(n)$ repeated or overlapping terms in $J_2^2$ are each $O(n^{-4})$. Consequently,
+    \begin{equation}\label{eq:pairterms}
+        L(z/m)=L_0 \left(1-\frac{J_2}{2}+\frac{J_3}{4}+\frac{J_2^2}{8} \right)+O(n^{-3}).
+    \end{equation}
+    The error bound holds for the required derivatives at $-1$ by Cauchy's estimate.
+
+    Put $c_i=z \eta_i/(1-s)$. Regard $\log L_0,J_2,J_3$ as functions of $y$ by writing
+    \[
+        \log L_0=\frac{1}{n} \sum_i \frac{\log(1+yc_i)}{y},\qquad
+        J_j=\frac{y^{j-1}}{n} \sum_i \prod_{a=0}^{j-1} \frac{c_{i+a}}{1+yc_{i+a}}
+        \quad(j=2,3).
+    \]
+    These agree with the original expressions at $y=1/n$. The singularity at $y=0$ is removable. Since $\eta_i$ uses three letters, five consecutive letters suffice for $J_3$. Grouping by these strings expresses each function in terms of $y,z,\bar{\mathbf{u}}$. Thus
+    \[
+        A(y,\bar{\mathbf{u}})=
+        \left[\left(1+\frac{yP_1(\Theta)}{1-s}+\frac{y^2P_2(\Theta)}{(1-s)^2} \right)
+          L_0 \left(1-\frac{J_2}{2}+\frac{J_3}{4}+\frac{J_2^2}{8} \right) \right]_{z=-1}
+    \]
+    is analytic near $y=0$ for $s \le 1/2$. We get
+    \begin{equation}\label{eq:avoidance}
+        \P_\omega(I=1)=A(1/n,\bar{\mathbf{u}})+O(n^{-3}),\qquad
+        A(0,\bar{\mathbf{u}})=\exp \left(-\frac{1}{m} \sum_i \eta_i \right)
+    \end{equation}
+    by \eqref{eq:avoid} and \eqref{eq:pairterms}. For the all-$\U$ word, $m=n$ and every $\eta_i=2$, so $A(0,\mathbf{u}_0)=e^{-2}$.
+\end{proof}
+
+\subsection{Expanding the word average}
+
+\begin{proof}[Proof of Proposition~\ref{prop:average}]
+    By Lemma~\ref{lem:joins}, we may replace $\xi$ by $\widehat{\xi}$ in \eqref{eq:off}. Since $\widehat{\xi}$ is fixed before we choose the joins,
+    \[
+        \begin{aligned}
+            \E_{C,D} \frac{B(C \cup D)}{B(C)^2}
+            &=\langle e^{\widehat{\xi}} \rangle+O \left(w^4+\frac{w^2}{n} \right)\\
+            &=\sum_{\omega:x \ge 1/2}W(\omega) \P_\omega(I=1)e^{\widehat{\xi}}
+                 +O \left(w^4+\frac{w^2}{n} \right).
+        \end{aligned}
+    \]
+    The frequencies of the five-letter strings determine $\widehat{Q},\widehat{T}_1$ since
+    \[
+        H_j=\frac{1}{n} \sum_i(2+z_i)^j,\qquad
+        \Xi_C+T(\omega)=\frac{1}{n} \sum_i(1+U_i) \delta_i \delta_{i+1}.
+    \]
+
+    The corrections in Stirling's formula for $\log \Gamma(l)$ and $\log M(l)$ are $1/(12l)$ and $-1/(12l)$ respectively, with errors $O(l^{-3})$. For $x \ge 1/2$ this gives
+    \[
+        \begin{aligned}
+            \frac{W(\omega)}{\nu(\omega)}
+            &=x^{-1/2} \exp \left(nF(x)+G+O(n^{-3}) \right),\\
+            G&=\frac{1}{12n} \left(\frac{1}{x}-1-\frac{1}{r-2-2x}
+                      -\frac{1}{r}+\frac{2}{r-2} \right)
+        \end{aligned}
+    \]
+    from the exact quotient in Lemma~\ref{lem:tilt}. Integrating the expression for $F''$ in the proof of that lemma twice from $\alpha$ gives
+    \[
+        \begin{aligned}
+            nF(x)&=Z^2 f(s,\tau),\qquad x_t=(1-t)(1-2 \tau)+t(1-s),\\
+            f(s,\tau)&=\int_0^1(1-t) \left(\frac{1}{x_t}
+                      +\frac{2 \tau}{1-2 \tau(1+x_t)} \right)dt.
+        \end{aligned}
+    \]
+    Thus $f$ is analytic near $s=\tau=0$ with bounded derivatives of each fixed order for $0 \le s \le 1/2$ and small $\tau$.
+
+    Since $\widehat{\xi}=O(1)$ and $\sum_{\omega:x \ge 1/2}W(\omega)=O(1)$, the combined error in the sum is $O(n^{-3})$ on using the expansion of $W/\nu$ and \eqref{eq:avoidance}. Put
+    \[
+        \Phi(p,w,\bar{\mathbf{u}})=\frac{A(pqw,\bar{\mathbf{u}})}{\sqrt{x}}
+             \exp \left(G-\widehat{Q}+w \widehat{T}_1+w^2 \widehat{T}_2 \right),
+    \]
+    substituting $1/n=pqw$ and $\tau=qw/(1-pqw)$ throughout. Since $n^{-3} \le w^2/n$, we get
+    \begin{equation}\label{eq:localavg}
+        \E_{C,D} \frac{B(C \cup D)}{B(C)^2}
+        =\sum_{\omega:x \ge 1/2} \nu(\omega)e^{Z^2 f(s,\tau)}
+          \Phi(p,w,\bar{\mathbf{u}})+O \left(w^4+\frac{w^2}{n} \right).
+    \end{equation}
+    The identities
+    \[
+        \frac{1}{\bar{g}}=\frac{\tau}{1-2 \tau(1+x)},\qquad
+        \frac{1}{r-2}=\frac{\tau}{1-2 \tau}
+    \]
+    show that $\Phi$ is analytic near $(p,0,\mathbf{u}_0)$ uniformly for $0 \le p \le 1$. Its derivatives of each fixed order are bounded on the segments from $(0,\mathbf{u}_0)$ to $(w,\bar{\mathbf{u}})$ at fixed $p$ since $x \ge 1/2$. At $\tau=0$ and $\bar{\mathbf{u}}=\mathbf{u}_0$, we have $\widehat{Q}=-2$, so $\Phi(p,0,\mathbf{u}_0)=e^{-2}e^2=1$.
+
+    Put $t=Z^2 f(s,\tau)$, so $0 \le t \le 2Z^2$ by \eqref{eq:F}. For the exponential remainder,
+    \[
+        \begin{aligned}
+            \sum_{\omega:x \ge 1/2} \nu(\omega)|\Phi|
+                \left|e^t-\sum_{j=0}^3 \frac{t^j}{j!} \right|
+            &\ll \sum_\omega \nu(\omega)|Z|^8 e^{2Z^2}\\
+            &\le \left(\sum_\omega \nu(\omega)|Z|^{16}
+                \sum_\omega \nu(\omega)e^{4Z^2} \right)^{1/2}
+            =O(\tau^4)
+        \end{aligned}
+    \]
+    by \eqref{eq:tail} and \eqref{eq:rare}. For $0 \le j \le 3$, let $\mathcal{D}_j$ be the Taylor polynomial of $\Phi f^j$ through total degree three in $w$ and $\bar{\mathbf{u}}-\mathbf{u}_0$ at fixed $p$. Since $\|\bar{\mathbf{u}}-\mathbf{u}_0\|_\infty=O(s)$,
+    \[
+        \sum_{\omega:x \ge 1/2} \nu(\omega)|Z|^{2j}|\Phi f^j-\mathcal{D}_j|
+        \ll \sum_\omega \nu(\omega)|Z|^{2j}(w+s)^4=O(w^4)
+    \]
+    by Cauchy--Schwarz and \eqref{eq:rare}. We may extend the polynomial averages to all words with exponentially small error by \eqref{eq:tail}. Substitute the Taylor polynomials in \eqref{eq:localavg}. Then
+    \[
+        \E_{C,D} \frac{B(C \cup D)}{B(C)^2}
+        =\sum_{j=0}^3 \frac{1}{j!} \sum_\omega \nu(\omega)Z^{2j} \mathcal{D}_j
+          +O \left(w^4+\frac{w^2}{n} \right).
+    \]
+
+    For $0 \le j,d \le 3$, the moment--cumulant formula gives
+    \[
+        n^j \sum_\omega \nu(\omega)(s-2 \tau)^{2j}
+             \prod_{i=1}^d(\bar{u}_{a_i}-(\mathbf{u}_0)_{a_i})
+        =n^j(1+\rho^n) \sum_\pi \prod_{A \in \pi} \kappa(A),
+    \]
+    where $\pi$ ranges over partitions of the $2j+d$ factors and $\kappa(A)$ is their joint cumulant in block $A$ under normalised $\nu$. A singleton $s-2 \tau$ gives an exponentially small term. Otherwise there are at most $d$ singletons and $b=|\pi|\le j+d$. For each block $A$,
+    \[
+        \kappa(A)=n^{1-|A|}K_A(\tau)+O(2^{-n}),\qquad
+        n^j \prod_{A \in \pi}n^{1-|A|}=n^{b-j-d}=(pqw)^{j+d-b},
+    \]
+    where $K_A$ is analytic and $K_A(0)=0$ since $\psi(0,\mathbf{t})=\mathbf{t}^{\mathsf{T}} \mathbf{u}_0$ by the proof of Lemma~\ref{lem:moments}. Replacing $1+\rho^n$ by one, we obtain, up to an exponentially small error, a function analytic in $(p,w)$ near $[0,1]\times\{0\}$, with zero constant term for $2j+d>0$.
+
+    To see the dependence on $p$, write the expressions first with $y$ in place of $1/n$ and regard $y,\tau,w$ as independent variables. The $K_A$ depend only on $\tau$, and the only explicit occurrences of $p$ in $\Phi f^j$ are in $\widehat{T}_1,\widehat{T}_2$, both polynomial in $p$ and divisible by $pq$. The Taylor coefficients remain polynomial in $p$ after the substitutions
+    \[
+        y=pqw,\qquad \tau=\frac{qw}{1-pqw}
+        =qw \sum_{i \ge 0}(pqw)^i.
+    \]
+    Expanding the finite sum through $w^3$ and using $\Phi(p,0,\mathbf{u}_0)=1$ gives
+    \[
+        \E_{C,D} \frac{B(C \cup D)}{B(C)^2}
+        =1+c_1(p)w+c_2(p)w^2+c_3(p)w^3+O \left(w^4+\frac{w^2}{n} \right).
+    \]
+
+    In these analytic expressions, set $p=1$ and leave $w$ free. Then $pqw=\tau=\widehat{T}_1=\widehat{T}_2=0$. The analytic terms of all moments with $2j+d>0$ vanish and $\Phi(1,w,\mathbf{u}_0)=1$, so $c_3(1)=0$. Put $c_*=c_3(0)$. Then $c_3(p)-c_*q^3$ vanishes at both endpoints and is divisible by $pq$. Since $pqw^3=w^2/n$ and $qw=(1-1/n)/r$,
+    \[
+        c_3(p)w^3=c_*q^3w^3+O \left(\frac{w^2}{n} \right)
+        =\frac{c_*}{r^3}+O \left(\frac{w^2}{n} \right).
+    \]
+    This proves \eqref{eq:average}.
+\end{proof}
+
+\begin{corollary}\label{cor:average}
+    Let $c_1,c_2,c_*$ be as in Proposition~\ref{prop:average}. Uniformly for $nr$ even and $\min(r,n-1-r) \ge r_0$,
+    \begin{equation}\label{eq:Rexpansion}
+        R(n,r)=1+c_1(p)w+c_2(p)w^2+\frac{c_*}{r^3}+O \left(w^4+\frac{w^2}{n} \right).
+    \end{equation}
+\end{corollary}
+
+\begin{proof}
+    Since $\Delta(C \cup D) \le 4$, uniformly over $C,D$ including $C=D$,
+    \[
+        \frac{P_r(C \cup D)}{P_r(C)^2}
+        =\frac{B(C \cup D)}{B(C)^2} \exp \left(O \left(w^4+\frac{w^2}{n} \right) \right)
+    \]
+    by Proposition~\ref{prop:prescription}. The summands are nonnegative, so we may take the error outside the average in \eqref{eq:ratio}. Proposition~\ref{prop:average} now gives \eqref{eq:Rexpansion}.
+\end{proof}
+
+\clearpage
+\section{Determining the relative variance}\label{sec:dense}
+
+For $p$ tending to a point of $(0,1)$, $w \asymp n^{-1}$. Hence an estimate of $R(n,r)-1$ to within $o(n^{-2})$ on an interval determines both polynomials in Corollary~\ref{cor:average}. We take the interval close to one so that the normalised centred adjacency matrix has small absolute row sums. Fix $\delta>0$ so small that $\sum_{a \ge 1}(a+1)(32 \delta)^a<1/2$.
+
+\begin{proposition}\label{prop:dense}
+    Suppose that $nr$ is even and $p=r/(n-1) \to p_0 \in (1-\delta,1)$. For $H=H(G_{n,r})$,
+    \[
+        R(n,r)-1=\frac{\Var H}{(\E H)^2}=o(n^{-2}).
+    \]
+\end{proposition}
+
+\subsection{Products of centred entries}
+
+Put $p=r/(n-1)$ and $q=1-p$. Let $A$ be the adjacency matrix of $G_{n,r}$, $J$ the all-ones matrix and $\one$ the all-ones vector. Put
+\[
+    D=J-I,\qquad Z=A-pD,\qquad B=\frac{Z}{np},\qquad
+    \rho=\|B\|_{\mathrm{op}},\qquad \tau_j=\tr(B^j).
+\]
+For $C>0$, let $\mathcal{E}$ be the event that $\rho \le C \sqrt{(\log n)/n}$. For a random variable $X$, put $\|X\|_2=(\E|X|^2)^{1/2}$. When $p \to p_0 \in (1-\delta,1)$, the implicit constants may depend on $p_0$.
+
+\begin{lemma}\label{d:exception}
+    Under the assumptions of Proposition~\ref{prop:dense}, for any fixed $c>0$, we may choose $C$ so that
+    \begin{equation}\label{d:norm}
+        \P(\mathcal{E}^c) \le \exp(-c n \log n).
+    \end{equation}
+\end{lemma}
+
+\begin{proof}
+    Among degree sequences of sum $nr$, the constant sequence maximises the number of graphs. Indeed, take two vertices of degrees $d_i \ge d_j+2$ and fix all edges except those from $\{i,j\}$ to the other vertices. Each other vertex needs zero, one or two edges to $\{i,j\}$. If $s$ vertices need one edge and $b$ of these go to $i$, then
+    \[
+        2b-s=d_i-d_j \ge 2,\qquad
+        \frac{\binom{s}{b-1}}{\binom{s}{b}}=\frac{b}{s-b+1}>1.
+    \]
+    Thus replacing $(d_i,d_j)$ by $(d_i-1,d_j+1)$ cannot decrease the count. Repeating gives the constant sequence.
+
+    There are at most $n^n$ degree sequences and $nr/2$ is a mode of the edge count in $G \sim G(n,p)$. Hence
+    \[
+        \P(G \text{ is } r \text{-regular})
+        \ge n^{-n} \P(|E(G)|=nr/2)
+        \ge \frac{n^{-n}}{\binom{n}{2}+1}.
+    \]
+    For the centred adjacency matrix $Z$ of $G$ and any real unit vector $x$,
+    \[
+        x^{\mathsf{T}}Zx=2 \sum_{i<j}x_i x_j Z_{ij},\qquad
+        \sum_{i<j}(2x_i x_j)^2 \le 2.
+    \]
+    Take a $1/4$-net $\mathcal{N}$ of the unit sphere of size at most $9^n$. For $\|x-y\|_2 \le 1/4$ on the sphere,
+    \[
+        |x^{\mathsf{T}}Zx-y^{\mathsf{T}}Zy|
+        \le 2\|x-y\|_2\|Z\|_{\mathrm{op}} \le \|Z\|_{\mathrm{op}}/2.
+    \]
+    Hoeffding's inequality for the independent summands gives
+    \[
+        \P(\|Z\|_{\mathrm{op}}>2t)
+        \le \P \left(\max_{x \in \mathcal{N}}|x^{\mathsf{T}} Z x|>t \right)
+        \le 2 \cdot 9^n e^{-t^2}.
+    \]
+    Conditioning on regularity gives the uniform law on $r$-regular graphs. Taking $2t=Cp \sqrt{n \log n}$ and dividing by the lower bound on the regularity probability gives \eqref{d:norm}.
+\end{proof}
+
+The traces of $B$ and $B^2$ are deterministic. The third trace is a sum over triangles. Indeed,
+\[
+    \tau_1=0,\qquad \tau_2=\frac{(n-1)q}{np},\qquad
+    \tau_3=\frac{6}{(np)^3} \sum_{i<j<k} Z_{ij}Z_{jk}Z_{ki}.
+\]
+Thus the second moment of $\tau_3$ involves products of at most six centred entries. For the normal limit in Theorem~\ref{th:normal}, we need products of arbitrary fixed length also when $p \to 0$.
+
+Gao, Isaev and McKay~\cite[Section~8 of the full version]{GIM} counted alternating walks by matrix multiplication to bound the number of switchings. For bounds on centred products, see Sarid~\cite[Section~3.3]{Sarid} and Sah and Sawhney~\cite[Proposition~2.7]{SS}. Sah and Sawhney improve their general bound by a factor of $n^{1/2}$ when a component is an odd cycle.
+
+\begin{lemma}\label{d:products}
+    Suppose that $nr$ is even, $r \to \infty$ and $q=1-p$ is bounded away from zero. Let $F,U,V$ be pairwise disjoint sets of edges of $K_n$ of fixed sizes. For $e=ij$, write $Z_e=Z_{ij}$ and similarly for the other matrices. Put
+    \[
+        k=|F|,\qquad h(F)=\sum_C \left \lceil \frac{|E(C)|}{2} \right \rceil
+        =\frac{k+\#\{C:|E(C)|\text{ is odd}\}}{2},
+    \]
+    where $C$ runs over the components of the graph with edge set $F$. Then uniformly in the labels,
+    \[
+        \left| \E \prod_{e \in F} Z_e \prod_{e \in U} A_e \prod_{e \in V}(D-A)_e \right|
+        =O \left(p^{k+|U|}r^{-h(F)} \right),
+    \]
+    where the implied constant depends only on the three sizes and a lower bound on $q$.
+\end{lemma}
+
+\begin{proof}
+    The probability that any fixed $m$ edges are present is $O(p^m)$. This is immediate for $r \ge n/5$. Otherwise, given some of the edges, switch a further edge $ij$ and an oriented edge $xy$ to $ix$ and $jy$. Of the $nr$ choices of $xy$, at most $2r^2$ have $ix$ or $jy$ present and $O(r)$ meet $\{i,j\}$ or delete a given edge. There are at most $r^2$ inverse choices. Thus
+    \[
+        \P(A_{ij}=1 \mid \text{given edges present})
+        \le \frac{r^2}{nr-2r^2-O(r)}=O(p).
+    \]
+    Iteration proves the assertion.
+
+    We induct on $k$ for all fixed $|U|$ and $|V|$. The preceding bound gives the case $k=0$. For $k \ge 1$, fix $ij \in F$ and put
+    \[
+        \bar{A}=D-A,\qquad
+        Y=\prod_{e \in F \setminus \{ij\}} Z_e \prod_{e \in U} A_e \prod_{e \in V} \bar{A}_e,
+        \qquad P=\frac{A}{r},\qquad P'=\frac{\bar{A}}{(n-1)q}.
+    \]
+    Thus the pairs occurring in $Y$ include those required absent. Both $P$ and $P'$ fix $\one$ and have norm one. Taking $2t=C \sqrt{n \log n}$ in the net argument of Lemma~\ref{d:exception} gives, even for $p \to 0$,
+    \[
+        \P \left(\|Z\|_{\mathrm{op}}>C \sqrt{n \log n} \right) \le e^{-n \log n}
+    \]
+    for $C$ large enough. Outside this exceptional event,
+    \[
+        P'x=\frac{-qx-Zx}{(n-1)q} \quad (x \perp \one),\qquad
+        \left\|P'-\frac{J}{n} \right\|_{\mathrm{op}}=O \left(\sqrt{\frac{\log n}{n}} \right).
+    \]
+    Both $(P'P)^aP'$ and $(PP')^aP$ contain at least $a$ factors $P'$. Thus for a sufficiently large fixed integer $a>k$,
+    \[
+        \max \left\{\left|n[(P'P)^aP']_{ij}-1 \right|,
+                    \left|n[(PP')^aP]_{ij}-1 \right|\right\}
+        =O \left(n \left(\sqrt{\frac{\log n}{n}} \right)^a \right)=O(n^{-k}).
+    \]
+    The entries of the two products are always at most one. Since $|Z_e| \le A_e+p$, the bound for $m$ given edges yields
+    \[
+        \E[(qA_{ij}+p \bar{A}_{ij})|Y|]=O(p^{k+|U|}).
+    \]
+    Substituting $Z_{ij}=qA_{ij}-p \bar{A}_{ij}$ therefore gives
+    \[
+        \E Z_{ij}Y
+        =n \E \left[\left(q A_{ij}[(P'P)^a P']_{ij}
+        -p \bar{A}_{ij}[(PP')^a P]_{ij} \right)Y \right]+O \left(p^{k+|U|}n^{-k} \right),
+    \]
+    since the contribution from the exceptional event is at most $O(ne^{-n \log n})$.
+
+    Expand each product over walks $i=x_0,x_1,\ldots,x_{2a+1}=j$ and close the walk with $ji$. The two choices of alternating edges and nonedges have opposite signs and equal absolute coefficients,
+    \[
+        \frac{nq}{((n-1)q)^{a+1}r^a}
+        =\frac{np}{r^{a+1}((n-1)q)^a}
+        =\frac{n}{(n-1)^{2a+1}(pq)^a}.
+    \]
+    If $x_0,\ldots,x_{2a+1}$ are distinct and the steps avoid all pairs in $Y$, interchanging edges and nonedges around the cycle preserves the degrees and fixes $Y$. Thus the two expectations cancel for this walk.
+
+    Call the vertices incident with $F \cup U \cup V$ \textbf{fixed}. An internal position is \textbf{marked} if its vertex is fixed or has occurred earlier. Walks with no marks have already cancelled. Fix the first requirement, edge or nonedge. At each mark record the vertex itself if fixed, and otherwise the position of its first occurrence. The marks and their records specify the \textbf{pattern}. A pattern with $z \ge 1$ marks has $O(n^{2a-z})$ labellings, one new vertex at each unmarked internal position. Discard loops and contradictory requirements on any pair.
+
+    Remove $ij$ and the $\ell$ other distinct edges of $F$ on the walk to obtain $F'$. We claim that
+    \[
+        h(F)-h(F') \le z.
+    \]
+    Deleting one edge reduces $h$ by at most one, even if a component splits. This proves the claim for $z \ge \ell+1$. Otherwise let $f$ count the internal positions occupied by fixed vertices. Since $f \le z \le \ell<2a$, the fixed positions, including the endpoints, form at least two runs on the open walk. If there are $b$ runs, the number of steps between fixed positions is $f+2-b$. Hence
+    \[
+        \ell \le f+2-b \le f \le z \le \ell.
+    \]
+    Thus $b=2$ and each step in the two runs uses a different edge of $F \setminus \{ij\}$. Since $\ell \ge 1$, one of these edges meets $ij$. Removing both from the same component reduces $h$ by at most one, and the other $\ell-1$ deletions reduce $h$ by at most $\ell-1$ in all.
+
+    The $a+1$ steps at which an edge is required pair the $2a+2$ positions on the closed walk. At least $a+1-z$ pairs avoid all marks. Their labels are distinct, though they may recur at marks. The only possible fixed labels among them are $i,j$, and $ij$ does not occur in $Y$. Thus the number $m$ of distinct required edges outside the pairs in $Y$ satisfies $m \ge a+1-z$, counting $ij$ if required present.
+
+    On the $\ell$ deleted edges other than $ij$, use
+    \[
+        Z_e A_e=q A_e,\qquad Z_e \bar{A}_e=-p \bar{A}_e.
+    \]
+    Adjoin the pairs required present and absent on the closed walk to $U$ and $V$, respectively, retaining each indicator once. The resulting sets $U',V'$ and $F'$ are pairwise disjoint of bounded sizes. If $s$ of the $\ell$ edges are required present, then $|U'|=|U|+m+s$ and $|F'|=k-1-\ell$. By induction the expectation for this walk satisfies
+    \[
+        \begin{aligned}
+        \left|q^s(-p)^{\ell-s} \E \prod_{e \in F'} Z_e \prod_{e \in U'} A_e
+        \prod_{e \in V'} \bar{A}_e \right|
+        &=O \left(p^{\ell-s}p^{|U|+m+s}p^{k-1-\ell}r^{-h(F')} \right)\\
+        &=O \left(p^{|U|+m+k-1}r^{-h(F')} \right).
+        \end{aligned}
+    \]
+    Summing over the labellings and including the coefficient gives
+    \[
+        \begin{aligned}
+        O \left(n^{-2a}p^{-a}n^{2a-z}p^{|U|+a+k-z}r^{-h(F')} \right)
+        &=O \left(p^{|U|+k}(np)^{-z}r^{-h(F')} \right)\\
+        &=O \left(p^{|U|+k}r^{-h(F)} \right),
+        \end{aligned}
+    \]
+    since $np \ge r$ and $z+h(F') \ge h(F)$. There are boundedly many patterns and $n^{-k} \le r^{-h(F)}$.
+\end{proof}
+
+For fixed $F$ and $p$ bounded away from zero and one, taking $U=V=\varnothing$ in Lemma~\ref{d:products} gives
+\[
+    \left| \E \prod_{e \in F} Z_e \right|
+    =O \left(n^{-k/2-\frac12\#\{C:|E(C)|\text{ is odd}\}} \right).
+\]
+Thus each component with an odd number of edges saves a factor of $n^{1/2}$.
+
+\begin{corollary}\label{d:trace}
+    Under the assumptions of Proposition~\ref{prop:dense},
+    \begin{equation}\label{d:triangles}
+        \E \left(\tr Z^3 \right)^2=O(n^3),\qquad \|\tau_3\|_2=O(n^{-3/2}).
+    \end{equation}
+\end{corollary}
+
+\begin{proof}
+    Write $T$ for the edge set of a triangle. Then
+    \[
+        \tr Z^3=6 \sum_T \prod_{e \in T}Z_e,\qquad Z_e^2=(1-2p)Z_e+pq.
+    \]
+    Two triangles sharing $j$ edges use at most $6-j$ vertices. After expanding the squares, let $F$ be the set of edges whose centred factors remain in a given term. Since $h(F) \ge |F|/2 \ge (6-2j)/2$ and $r \asymp n$, Lemma~\ref{d:products} gives
+    \[
+        \E(\tr Z^3)^2=O \left(\sum_{j=0}^{3}n^{6-j}n^{-(6-2j)/2} \right)=O(n^3),
+        \qquad \|\tau_3\|_2=\frac{\|\tr Z^3\|_2}{(np)^3}=O(n^{-3/2}).
+    \]
+    For two vertex-disjoint triangles $h(F)=4$. Their contribution is in fact $O(n^6p^6r^{-4})=O(r^2)$, whereas the exponent $|F|/2$ gives $O(r^3)$, the order for identical triangles.
+\end{proof}
+
+\subsection{Collections of paths}\label{sec:paths-dense}
+
+For the estimates on paths and connected partitions, assume that $nr$ is even and $p \to p_0 \in (1-\delta,1)$. Put
+\[
+    \beta=\max_i \sum_j |B_{ij}|,\qquad
+    M_S(z)=\sum_{\mathcal{P}} \prod_{P \in \mathcal{P}} \prod_{ij \in P} zB_{ij},
+    \qquad M(z)=M_{[n]}(z),
+\]
+where $\mathcal{P}$ ranges over collections of vertex-disjoint directed simple paths of positive length in the complete graph on $S \subseteq [n]$, including the empty collection.
+
+\begin{lemma}\label{d:paths}
+    For $H=H(G_{n,r})$,
+    \begin{equation}\label{d:H}
+        U=\frac{2H}{(n-1)! p^n}=\sum_{k=0}^{n-1} w_k [z^k]M(z)+Q,
+        \qquad w_k=\frac{n^k(n-k-1)!}{(n-1)!},
+    \end{equation}
+    where
+    \[
+        Q=\frac{n^n}{(n-1)!} \sum_{C} \prod_{ij \in C} B_{ij},
+    \]
+    and the sum is over the directed Hamilton cycles of $K_n$. For $n$ sufficiently large, $|Q| \le n(e \beta)^n$ and $w_k \le 3^k$ for $0 \le k<n$.
+
+    For all such $n$, we have $M_S(z) \ne 0$ on $|z| \le 8$ for every $S \subseteq [n]$. Take $\log M(0)=0$ and let $g_K$ be the Taylor polynomial of degree $K$ of $\log M$ at zero, where $K=\lceil C_0 \log n \rceil$ with $C_0$ large enough that $n2^{-K}=O(n^{-2})$. Then
+    \begin{equation}\label{d:truncation}
+        \sup_{|z| \le 4}| \log M(z)-g_K(z)|=O(n2^{-K}).
+    \end{equation}
+\end{lemma}
+
+\begin{proof}
+    Averaging over the directed Hamilton cycles of $K_n$ gives
+    \[
+        \frac{2H}{(n-1)!p^n}
+        =\frac{1}{(n-1)!} \sum_C \prod_{ij \in C}(1+nB_{ij})
+        =\frac{1}{(n-1)!} \sum_C \sum_{L \subseteq E(C)} n^{|L|} \prod_{ij \in L} B_{ij}.
+    \]
+    Choosing every arc gives $Q$. Each proper subset gives a collection of paths. Contracting its $k$ arcs leaves $n-k$ vertices, so the collection occurs in $(n-k-1)!$ directed Hamilton cycles, even for a spanning path. This gives \eqref{d:H}. For unoriented paths, see Janson~\cite[p.~118, display preceding (5.10)]{Janson94}.
+
+    Each row of $B$ has $r$ entries $q/(np)$ and $n-1-r$ entries $-1/n$, apart from the zero diagonal. Thus for $n$ sufficiently large,
+    \[
+        \beta=\frac{rq+(n-1-r)p}{np}=\frac{2(n-1)q}{n}<2 \delta,\qquad e \beta<1.
+    \]
+    Each directed Hamilton cycle has a unique representation starting at vertex 1. Summing the absolute weights of all walks of length $n$ from 1 gives
+    \[
+        |Q| \le \frac{n^n \beta^n}{(n-1)!} \le n(e \beta)^n.
+    \]
+    As the summands in $\log w_k=\sum_{j=1}^{k} \log(n/(n-j))$ are increasing,
+    \[
+        \frac{\log w_k}{k} \le \frac{\log w_{n-1}}{n-1}=1+o(1)
+        \qquad (1 \le k<n)
+    \]
+    by Stirling. So $w_k \le 3^k$ for $n$ sufficiently large.
+
+    For $|z| \le 8$, we prove by induction on $|S|$ that $M_S(z) \ne 0$ and
+    \[
+        \left| \frac{M_S(z)}{M_{S \setminus \{v\}}(z)}-1 \right| \le \frac{1}{2}
+        \qquad (v \in S).
+    \]
+    We have $M_\varnothing=1$. A collection using $v$ contains exactly one path through $v$. Since $M_{S \setminus \{v\}}(z) \ne 0$ by induction,
+    \[
+        \frac{M_S(z)}{M_{S \setminus \{v\}}(z)}-1
+        =\sum_{P \ni v} \left(\prod_{ij \in P} zB_{ij} \right)
+        \frac{M_{S \setminus V(P)}(z)}{M_{S \setminus \{v\}}(z)},
+    \]
+    where $P$ ranges over directed simple paths of positive length in $S$. For a path of length $a$, deleting its other $a$ vertices successively bounds the modulus of the ratio in the summand by $2^a$. For each of the $a+1$ positions of $v$, summing the absolute path weights outwards from $v$ in both directions gives at most $(|z| \beta)^a$ by symmetry of $B$. Hence for $|z| \le 8$,
+    \[
+        \left|\frac{M_S(z)}{M_{S \setminus \{v\}}(z)}-1 \right|
+        \le \sum_{a \ge 1}(a+1)2^a(|z| \beta)^a
+        \le \sum_{a \ge 1}(a+1)(16 \beta)^a<\frac{1}{2}
+    \]
+    since $\beta<2 \delta$.
+
+    For $|z| \le 8$, the logarithm vanishing at zero satisfies
+    \[
+        |\log M(z)| \le \sum_{j=1}^n
+        \left|\log \frac{M_{[j]}(z)}{M_{[j-1]}(z)} \right|
+        \le n \log 2,
+    \]
+    where $[0]=\varnothing$. By Cauchy's inequality, for $|z| \le 4$,
+    \[
+        |\log M(z)-g_K(z)| \le n \log 2 \sum_{k>K} \left(\frac{|z|}{8} \right)^k
+        \le n2^{-K} \log 2,
+    \]
+    proving \eqref{d:truncation}.
+\end{proof}
+
+\subsection{Connected partitions}
+
+\begin{lemma}\label{d:logM}
+    There is a deterministic polynomial $D_n$ of degree at most six such that $\sup_{|z| \le 4}|D_n(z)|=O(n^{-1})$. On $\mathcal{E}$, uniformly for $|z| \le 4$,
+    \[
+        \log M(z)=D_n(z)-\frac{\tau_3 z^3}{3}+O \left( \left( \frac{\log n}{n} \right)^{3/2} \right).
+    \]
+\end{lemma}
+
+\begin{proof}
+    We may replace $\log M$ by $g_K$ with error $O(n^{-2})$ by \eqref{d:truncation}. For an ordered list of $h$ directed paths of positive lengths $a_1,\ldots,a_h$ with sum $k$, partition their $k+h$ vertex positions. Given a partition $\pi$, identify the positions in each block and forget the edge directions to obtain a multigraph $F_\pi$. Call $\pi$ \textbf{connected} if $F_\pi$ is connected. Put
+    \[
+        \mu(\pi)=\prod_{S \in \pi}(-1)^{|S|-1}(|S|-1)!,
+        \qquad W(F)=\sum_{\phi:V(F) \to [n]} \prod_{xy \in E(F)} B_{\phi(x) \phi(y)}.
+    \]
+    We count edges with multiplicity. For a labelling $\phi$ of the original positions, write $\pi \le \ker \phi$ if $\phi$ is constant on each block of $\pi$. Writing $S_m$ for the symmetric group on $m$ letters, we have
+    \[
+        \sum_{\pi \le \ker \phi} \mu(\pi)
+        =\prod_{i=1}^{n} \sum_{\sigma \in S_{|\phi^{-1}(i)|}} \operatorname{sgn}(\sigma)
+          =\one_{\{\phi \text{ injective}\}},
+    \]
+    since there are $(|S|-1)!$ cyclic permutations of a block $S$.
+
+    Each collection of $h$ paths has $h!$ orderings. Thus the injectivity identity gives
+    \[
+        [z^k]M(z)=
+        \sum_{h=1}^{k} \frac{1}{h!}
+        \sum_{\substack{a_1+\cdots+a_h=k\\a_i \ge 1}}
+        \sum_{\pi} \mu(\pi) W(F_\pi)
+        \qquad (k \ge 1).
+    \]
+    Each path lies in one component of $F_\pi$, and both $\mu$ and $W$ factor over the components. Distributing $h$ paths among $b$ ordered components with $h_1,\ldots,h_b$ paths gives the factor
+    \[
+        \frac{1}{h!} \binom{h}{h_1,\ldots,h_b}=\prod_{j=1}^b \frac{1}{h_j!}.
+    \]
+    Dividing by $b!$ to forget the order of the components gives the exponential series. Hence
+    \[
+        [z^k] \log M(z)=
+        \sum_{h=1}^{k} \frac{1}{h!}
+        \sum_{\substack{a_1+\cdots+a_h=k\\a_i \ge 1}}
+        \sum_{\pi:F_\pi \text{ connected}} \mu(\pi) W(F_\pi)
+        \qquad (k \ge 1).
+    \]
+
+    A loop gives zero since $B_{ii}=0$. A leaf gives zero on summing over its label, since $B \one=0$. Hence for every remaining term,
+    \[
+        \ell=k-|V(F_\pi)|=\frac{1}{2} \sum_{x \in V(F_\pi)}(\deg(x)-2) \ge 0.
+    \]
+    If $\ell=0$, all vertices have degree two. Each block of $\pi$ is a single internal position or a pair of path ends. Traverse the first path forwards. The remaining paths can occur in any order and either direction, giving $2^{h-1}(h-1)!$ connected pairings, also for $h=1,2$. For each pairing,
+    \[
+        \mu(\pi)=(-1)^h,\qquad
+        W(F_\pi)=\sum_{i_1,\ldots,i_k \in [n]} B_{i_1 i_2} \cdots B_{i_k i_1}=\tau_k,
+    \]
+    including the double edge for $k=2$. Summing over the choices of lengths and pairings, the terms with $\ell=0$ in $[z^k]\log M(z)$ give
+    \[
+        \tau_k \sum_{h=1}^{k} \binom{k-1}{h-1} \frac{(-2)^h}{2h}
+        =\frac{\tau_k}{2k} \sum_{h=1}^{k} \binom{k}{h}(-2)^h
+        =\frac{(-1)^k-1}{2k} \tau_k.
+    \]
+    The entries in each row of $B$ give
+    \[
+        \tau_1=0,\qquad \tau_2=\frac{(n-1)q}{np},\qquad
+        (B^2)_{ii}=\frac{rq^2+(n-1-r)p^2}{n^2p^2}=\frac{\tau_2}{n}.
+    \]
+    Since $|\tau_k| \le \tau_2 \rho^{k-2}$ for $k \ge 2$, on $\mathcal{E}$ and for $|z| \le 4$,
+    \[
+        \sum_{k=1}^K \frac{(-1)^k-1}{2k} \tau_k z^k
+        =-\frac{\tau_3 z^3}{3}+O \left(\tau_2 \sum_{k=5}^K 4^k \rho^{k-2} \right)
+        =-\frac{\tau_3 z^3}{3}+O(\rho^3).
+    \]
+    A related cancellation of the even traces occurs for symmetric matrices in the determinant quotient of Divoux and Wang~\cite[Proposition~5.1]{DW}. Their relative error of $o(1)$ does not suffice here.
+
+    For $\ell \ge 1$, suppress all vertices of degree two to obtain the \textbf{reduced graph}. Write $v$ and $m$ for its numbers of vertices and edges, including loops. Then
+    \[
+        v \le \sum_x(\deg(x)-2)=2 \ell,\qquad m=v+\ell \le 3 \ell,\qquad \sum_x \deg(x)=2m \le 6 \ell.
+    \]
+    Give each reduced edge $e$ the length $a_e$ of the path it replaces. Summing over the internal labels of a path of length $a$ with end labels $x,y$ gives $(B^a)_{xy}$. We have
+    \[
+        |B_{xy}|=O(n^{-1}),\qquad
+        |(B^a)_{xy}| \le \sqrt{(B^2)_{xx}(B^2)_{yy}} \rho^{a-2}
+        =\frac{\tau_2}{n} \rho^{a-2} \qquad (a \ge 2).
+    \]
+    Summing over the $v$ remaining labels therefore gives, on $\mathcal{E}$,
+    \[
+        \begin{aligned}
+        |W(F_\pi)| &\le n^v \left(\frac{C_1}{n} \right)^{v+\ell} \rho^{\sum_e(a_e-2)_+}\\
+        &\le C_1^{3 \ell}n^{-\ell} \rho^{(k-2(v+\ell))_+}
+        \le C_1^{3 \ell}n^{-\ell} \rho^{(k-6 \ell)_+},
+        \end{aligned}
+    \]
+    where $t_+=\max(t,0)$ and $C_1 \ge 1$.
+
+    For fixed $k,\ell$, let $\mathcal{A}_{k,\ell}$ consist of the triples $(h,(a_1,\ldots,a_h),\pi)$ in the connected sum above for which $F_\pi$ has no loops or leaves and $k-|V(F_\pi)|=\ell$. We have
+    \[
+        \sum_{\mathcal{A}_{k,\ell}} \frac{|\mu(\pi)|}{h!}
+        \le (C_2 k)^{C_2 \ell} \sum_{h=1}^{k} \binom{k-1}{h-1}2^h
+        \le 3^k(C_2 k)^{C_2 \ell}.
+    \]
+    Indeed, we choose and partition at most $6 \ell$ positions in the blocks giving vertices of degree at least three, with weight at most $(6 \ell)!$ on these blocks. All remaining internal positions are singletons and the remaining ends pair in at most $(2h-1)!! \le 2^h h!$ ways. Hence for $|z| \le 4$,
+    \[
+        \begin{aligned}
+            \sum_{k=1}^{K} \sum_{\ell=2}^{k} \sum_{\mathcal{A}_{k,\ell}}
+            \frac{|z|^k |\mu(\pi) W(F_\pi)|}{h!}
+            &\le \sum_{k=1}^{K} \sum_{\ell=2}^{k}
+            \left( \frac{(C_3 K)^{C_3}}{n} \right)^\ell (12 \rho)^{(k-6 \ell)_+}\\
+            &=O \left(n^{-2}(\log n)^{C_4} \right)=o(n^{-3/2}),
+        \end{aligned}
+    \]
+    using $12^k \le 12^{6 \ell}12^{(k-6 \ell)_+}$ and $12 \rho=o(1)$ on $\mathcal{E}$.
+
+    Let $\mathcal{A}'_{k,1}$ consist of the triples in $\mathcal{A}_{k,1}$ with a reduced edge of length at least three. Since there are at most three reduced edges, $\sum_e (a_e-2)_+ \ge \max(1,k-6)$. Thus
+    \[
+        \sum_{k=1}^{K} \sum_{\mathcal{A}'_{k,1}} \frac{|z|^k |\mu(\pi) W(F_\pi)|}{h!}
+        =O \left( \frac{\rho}{n} \left(1+\sum_{k \ge 7}k^{C_2}(12 \rho)^{k-7} \right) \right)
+        =O(\rho/n).
+    \]
+    Suppose now that $\ell=1$ and $a_e \in \{1,2\}$ for every reduced edge. Then $k \le 6$ and the reduced degrees are $(4)$ or $(3,3)$. A loop of length one contributes zero and one of length two contributes $\tau_2/n$. Thus for a vertex with two loops, or two vertices joined by an edge of length $a$ and each carrying one loop,
+    \[
+        W(F_\pi)=\sum_x (\tau_2/n)^2=\tau_2^2/n
+        \quad \text{or} \quad
+        W(F_\pi)=(\tau_2/n)^2 \one^{\mathsf{T}} B^a \one=0,
+    \]
+    respectively, since $F_\pi$ has no loops before suppression.
+
+    Otherwise three edges join the two vertices. If all have length one, the weight is deterministic,
+    \[
+        W(F_\pi)=\sum_{x,y} B_{xy}^3
+        =nr \left(\frac{q}{np} \right)^3-n(n-1-r) \frac{1}{n^3}.
+    \]
+    If exactly one has length two, then
+    \[
+        \sum_{x,y} B_{xy}^2(B^2)_{xy}
+        =\frac{1/p-2}{n} \tau_3-\frac{q}{pn^2} \tau_2=O(\rho/n+n^{-2}),
+    \]
+    since $B_{xy}^2=(1/p-2)B_{xy}/n+q/(pn^2)$ for $x \ne y$ and $\sum_{x \ne y}(B^2)_{xy}=-\tau_2$. If at least two of the lengths are two, let $a \in \{1,2\}$ be the third length. Since $\sum_{x,y}(B^2)_{xy}^2=\tau_4 \le \tau_2 \rho^2$,
+    \[
+        \left|\sum_{x,y}(B^2)_{xy}^2 (B^a)_{xy} \right|
+        \le \max_{x,y}|(B^a)_{xy}| \tau_4=O(\rho^2/n).
+    \]
+    For $1\le k\le K$, let $\mathcal{A}^*_{k,1}$ consist of the triples in $\mathcal{A}_{k,1}$ whose reduced graph has either one vertex with two loops of length two or two vertices joined by three edges of length one. Put
+    \[
+        D_n(z)=\sum_{k=1}^K\sum_{(h,(a_1,\ldots,a_h),\pi)\in\mathcal{A}^*_{k,1}}
+            \frac{z^k}{h!}\mu(\pi)W(F_\pi).
+    \]
+    Thus $\deg D_n \le 6$ and $\sup_{|z| \le 4}|D_n(z)|=O(n^{-1})$ by the bound for $W(F_\pi)$. Combining the estimates, on $\mathcal{E}$ and for $|z| \le 4$,
+    \[
+        \log M(z)-D_n(z)+\frac{\tau_3 z^3}{3}
+        =O \left(n2^{-K}+\rho^3+n^{-3/2}+\frac{\rho}{n} \right)
+        =O \left(\left(\frac{\log n}{n} \right)^{3/2} \right).\qedhere
+    \]
+\end{proof}
+
+\subsection{The coefficients of the variance expansion}\label{sec:variance}
+
+\begin{proof}[Proof of Proposition~\ref{prop:dense}]
+    Choose $C$ in Lemma~\ref{d:exception} with $c=1$. On $\mathcal{E}$, we have $|\tau_3| \le \tau_2 \rho=o(1)$. Hence by Lemma~\ref{d:logM}, uniformly for $|z| \le 4$,
+    \[
+        |M(z)-e^{D_n(z)}|
+        \ll |\log M(z)-D_n(z)|
+        \ll |\tau_3|+\left(\frac{\log n}{n} \right)^{3/2}.
+    \]
+    Thus
+    \[
+        \left\|\one_{\mathcal{E}} \sup_{|z| \le 4}|M(z)-e^{D_n(z)}|\right\|_2
+        =O \left(\left(\frac{\log n}{n} \right)^{3/2} \right)
+    \]
+    by \eqref{d:triangles}.
+
+    Put $d_n=\sum_{k=0}^{n-1}w_k[z^k]e^{D_n(z)}$. Since $w_0=1$ and $w_k \le 3^k$, Cauchy's inequality gives
+    \[
+        |d_n-1| \le \sum_{k=0}^{n-1}(3/4)^k \sup_{|z|=4}|e^{D_n(z)}-1|=O(n^{-1}).
+    \]
+    Apply the same inequality to $M(z)-e^{D_n(z)}$ in the sum in \eqref{d:H}. Since $|Q| \le n(e \beta)^n$, we get
+    \[
+        \|\one_{\mathcal{E}}(U-d_n)\|_2
+        =O \left(\left(\frac{\log n}{n} \right)^{3/2} \sum_{k \ge 0}(3/4)^k+n(e \beta)^n \right).
+    \]
+    Since $0 \le U \le p^{-n}$ and $p \to p_0>0$,
+    \[
+        \E \left[\one_{\mathcal{E}^c}(U-d_n)^2 \right]
+        \le (p^{-n}+|d_n|)^2 \P(\mathcal{E}^c)=o(n^{-3})
+    \]
+    by \eqref{d:norm}. Thus
+    \[
+        \E U \to 1,\qquad
+        \Var U \le \E(U-d_n)^2=O \left(\left(\frac{\log n}{n} \right)^3 \right)=o(n^{-2}).
+    \]
+    The result follows since $H=(n-1)!p^nU/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:variance}]
+    Fix $p_0 \in (1-\delta,1)$ and take $r=2 \lfloor (n-1)p_0/2 \rfloor$. Then $nr$ is even, $p \to p_0$ and $w=1/(npq) \asymp n^{-1}$. Hence
+    \[
+        c_1(p)+c_2(p)w+O(n^{-2})=\frac{R(n,r)-1}{w}=o(n^{-1})
+    \]
+    by Proposition~\ref{prop:dense} and \eqref{eq:Rexpansion}. Letting $n \to \infty$ gives $c_1(p_0)=0$. Since $c_1$ is a polynomial and $p_0$ is arbitrary in this interval, $c_1 \equiv 0$. On the same sequences,
+    \[
+        c_2(p_0)=\lim_{n \to \infty} \frac{R(n,r)-1}{w^2}=0,
+    \]
+    so $c_2 \equiv 0$ as well.
+
+    Fix an integer $r \ge r_0$ and let $n \to \infty$ through even integers. Then $w \to 1/r$. By Janson~\cite[Theorem~2, (2.5)]{Janson},
+    \[
+        \frac{r}{r-2} \exp \left(-\frac{2}{r-1} \right)
+        =\lim_{n \to \infty}R(n,r)
+        =1+\frac{c_*}{r^3}+O(r^{-4}),
+    \]
+    with an absolute implied constant by the uniform error in \eqref{eq:Rexpansion}. Taking logarithms, multiplying by $r^3$ and letting $r \to \infty$ gives $c_*=2/3$ by the expansion following Theorem~\ref{th:variance}.
+
+    Thus uniformly for $nr$ even and $\min(r,n-1-r) \ge r_0$,
+    \begin{equation}\label{eq:sharp}
+        R(n,r)-1=\frac{2}{3r^3}+O \left(w^4+\frac{w^2}{n} \right).
+    \end{equation}
+    This is $O(w^3)$ since $1/r \le 2w$ and $1/n \le w$. For $r \to \infty$ with $r=o(n)$, we have $w \sim 1/r$ and
+    \[
+        r^3 \left(w^4+\frac{w^2}{n} \right)=O \left(\frac{1}{r}+\frac{r}{n} \right)=o(1).
+    \]
+    This gives the stated equivalent.
+\end{proof}
+
+For $p$ in any fixed compact subinterval of $(0,1)$, we also have $\log R(n,r)=O(n^{-3})$ uniformly by \eqref{eq:sharp}.
+
+\section{The limiting distribution of the number of Hamilton cycles}\label{sec:normal}
+
+Suppose throughout this section that $nr$ is even, $r \to \infty$ and $r=o(n)$. As in Theorem~\ref{th:normal}, let $H$ and $X$ count the Hamilton cycles and triangles, respectively, of $G_{n,r}$.
+
+\subsection{The effect of prescribing a Hamilton cycle}
+
+Fix a Hamilton cycle $C$ in $K_n$. Let $L$ be either the empty graph or $C$, of degree $\ell=0$ or $2$, respectively. Given $L \subseteq G_{n,r}$, deleting $L$ leaves an $(r-\ell)$-regular spanning subgraph of $K_n-L$. For an edge, a path of length two or a triangle $J$ in $K_n-L$, put
+\[
+    P_L(J)=\P(J \subseteq G_{n,r} \mid L \subseteq G_{n,r})
+    =\frac{P_r(L \cup J)}{P_r(L)},\qquad
+    \alpha=\frac{1}{nr}-\frac{1}{n^2},\qquad
+    \eta=\frac{1}{r^4}+\frac{1}{nr^2}.
+\]
+For a related estimate of conditional edge probabilities, see Gao~\cite[Theorem~6]{GaoTriangles}.
+
+\begin{lemma}\label{n:local}
+    Write $j_i=\deg_J(i)$, $m=|E(J)|$ and $S=\sum_{ik \in L \cup J} j_i j_k$. There are numbers $u_1,u_2$ depending on $n,r,L$ but independent of $J$ such that, with $u_0=0$,
+    \[
+        \log P_L(J)=\sum_i u_{j_i}+(m^2-S) \alpha+O(\eta).
+    \]
+\end{lemma}
+
+\begin{proof}
+    Write $\Delta$ for the change on adding $J$ to $L$. Both graphs have maximum degree at most four and $w \sim 1/r$, so
+    \[
+        \log P_L(J)=\Delta \log B_0+\Delta E_r,\qquad
+        \Delta E_r=w \Delta B_1+w^2 \Delta B_2+O(\eta)
+    \]
+    by Proposition~\ref{prop:prescription}. We collect terms of the form $\sum_i u_{j_i}$, including multiples of $2m=\sum_i j_i$ with coefficients independent of $J$.
+
+    The factorials contribute $\sum_i \log \left((r-\ell)!/(r-\ell-j_i)! \right)$. For the pairing counts $M(t)=(t-1)!!$, we have
+    \[
+        \begin{aligned}
+            \log \frac{M(n(r-\ell)-2m)}{M(n(r-\ell))}
+            &=-\sum_{k=1}^{m} \log (n(r-\ell)-2k+1)\\
+            &=-m \log (n(r-\ell))+\frac{m^2}{n(r-\ell)}+O(\eta)
+        \end{aligned}
+    \]
+    in \eqref{eq:Bzero}. For the degree moments we have
+    \[
+        \begin{aligned}
+            \Delta H_a&=\frac{1}{n} \sum_i \left((\ell+j_i)^a-\ell^a \right)=O(n^{-1}),\\
+            \Delta \left(\frac{H_1^2}{4}+\frac{V}{2} \right)
+            &=\Delta \left(\frac{H_2}{2}-\frac{H_1^2}{4} \right)
+            =\frac{1}{2n} \sum_i (j_i^2+\ell j_i)-\frac{m^2}{n^2}.
+        \end{aligned}
+    \]
+    Also $V=O(n^{-1})$, so $V^2/(4 \bar{g}^2)=O(\eta)$. Since $\Xi(L)=0$ and only $O(1)$ edges of $L \cup J$ share an endpoint with an edge of $J$,
+    \[
+        \Delta \Xi=\frac{1}{n} \sum_{ik \in L \cup J}
+        \left(\frac{2m}{n}-j_i \right) \left(\frac{2m}{n}-j_k \right)
+        =\frac{S}{n}+O(n^{-2}).
+    \]
+    Thus the terms in $\Delta \log B_0$ left after collecting the vertex terms are
+    \[
+        \frac{m^2}{n(r-\ell)}-\frac{m^2}{n^2}
+        -\frac{S}{n(r-\ell-2m/n)}+O(\eta)
+        =\frac{m^2-S}{nr}-\frac{m^2}{n^2}+O(\eta)
+    \]
+    by \eqref{eq:exponent}.
+
+    Evaluating the derivatives of $B_1^\circ$ at the degree moments of $L$, we have
+    \[
+        w \Delta B_1=\frac{\Delta B_1^\circ+\Delta \Xi}{n}
+        =\frac{1}{n} \sum_a \frac{\partial B_1^\circ}{\partial H_a} \Delta H_a
+        +\frac{S}{n^2}+O(n^{-3})
+    \]
+    by \eqref{pr:first}. The sum gives vertex terms. A changed summand in $T_{F,\mathbf{b}}$ must send some vertex of $F$ to an endpoint of an edge of $J$. As $F$ is connected and the degrees are bounded, there are only $O(1)$ such maps. Hence
+    \[
+        \Delta T_{F,\mathbf{b}}=O(n^{-1}),\qquad
+        w^2 \Delta B_2=O \left(\frac{w^2 pq}{n} \right)
+        =O \left(\frac{1}{n^2r} \right)=O(\eta).
+    \]
+    Adding $S/n^2$ gives the result.
+\end{proof}
+
+\begin{lemma}\label{n:covariance}
+    We have
+    \[
+        \frac{\Cov(H,X)}{\E H}=-\frac{1}{3}+O \left(\frac{1}{r}+\frac{r}{n} \right).
+    \]
+\end{lemma}
+
+\begin{proof}
+    Write $\E^L$ for expectation given $L \subseteq G_{n,r}$. Summing over Hamilton cycles and relabelling gives
+    \begin{equation}\label{n:shift}
+        \frac{\Cov(H,X)}{\E H}
+        =\frac{\E(HX)}{\E H}-\E X=\E^C X-\E X.
+    \end{equation}
+    Each expectation on the right has order $r^3$, and $r^3 \eta=1/r+r/n=o(1)$.
+
+    For an edge $J$, $m^2=S=1$. Counting the edges of $G_{n,r}-L$ gives
+    \[
+        \frac{n(r-\ell)}{2}=\sum_{J \in E(K_n-L)} P_L(J)
+        =\frac{n(n-1-\ell)}{2} e^{2u_1}(1+O(\eta))
+    \]
+    by Lemma~\ref{n:local}. For a path $J$ of length two, let $\delta$ indicate that its ends are adjacent in $L$. Then $m^2=4$, $S=4+\delta$ and
+    \[
+        P_L(J)=e^{2u_1+u_2-\delta \alpha}(1+O(\eta)).
+    \]
+    Only $O(n^2)$ of the $n \binom{n-1-\ell}{2}$ paths have $\delta=1$, so the average of $e^{-\delta \alpha}$ is $1+O(\alpha/n)=1+O(\eta)$. Counting paths gives
+    \[
+        n \binom{r-\ell}{2}=n \binom{n-1-\ell}{2} e^{2u_1+u_2}(1+O(\eta)).
+    \]
+    Consequently
+    \[
+        e^{2u_1}=\frac{r-\ell}{n-1-\ell}(1+O(\eta)),\qquad
+        e^{u_2}=\frac{r-1-\ell}{n-2-\ell}(1+O(\eta)).
+    \]
+    For a triangle $J$, $m^2-S=9-12=-3$, giving
+    \[
+        P_L(J)=e^{3u_2-3 \alpha}(1+O(\eta))
+        =\left(\frac{r-1-\ell}{n-2-\ell} \right)^3 (1-3 \alpha+O(\eta)).
+    \]
+
+    Let $t_j(L)$ count the triples spanning $j$ edges of $L$ and let $X_j(L)$ count those triples that form triangles in $G_{n,r}$. For a given edge of $C$, the third vertex must avoid the endpoints and their two other neighbours to give just one edge. Thus
+    \[
+        t_2(C)=n,\qquad t_1(C)=n(n-4),\qquad
+        t_0(C)=\binom{n}{3}-n-n(n-4)=\frac{n(n-4)(n-5)}{6}.
+    \]
+    Since $t_0(\varnothing)=\binom{n}{3}$, we have
+    \[
+        \E^L X_0(L)=\frac{(r-1-\ell)^3}{6} a_\ell (1-3 \alpha)+O(r^3 \eta),\qquad
+        a_0=\frac{n(n-1)}{(n-2)^2},\quad a_2=\frac{n(n-5)}{(n-4)^2}.
+    \]
+    Triples spanning two edges of $C$ require one more edge, and those spanning one require a path with $\delta=1$. Hence
+    \[
+        \begin{aligned}
+            \E^C (X_2(C)+X_1(C))
+            &=n \frac{r-2}{n-3}+n(n-4) \frac{(r-2)(r-3)}{(n-3)(n-4)}
+              +O \left(r^2(\alpha+\eta) \right)\\
+            &=\frac{n}{n-3}(r-2)^2+O(r^3 \eta).
+        \end{aligned}
+    \]
+    Here $r^2 \alpha=O(r/n)$, whereas neither $r^3 \alpha$ nor $r^3/n^2$ need tend to zero. The cancellations in the coefficients are
+    \[
+        a_2-a_0=\frac{-4n}{(n-4)^2(n-2)^2},\qquad
+        \frac{n}{n-3}-a_0=\frac{n}{(n-3)(n-2)^2}.
+    \]
+    Replacing $a_2$ by $a_0$ changes $\E^C X_0(C)$ by $O(r^3/n^3)$. Replacing $n/(n-3)$ by $a_0(1-3 \alpha)$ changes the contribution of the other triples by $O(r^2(n^{-2}+\alpha))=O(r/n)$. Thus
+    \begin{equation}\label{n:cov}
+        \begin{split}
+            \frac{\Cov(H,X)}{\E H}
+            &=a_0(1-3 \alpha) \left(\frac{(r-3)^3-(r-1)^3}{6}+(r-2)^2 \right)+O(r^3 \eta)\\
+            &=-\frac{a_0(1-3 \alpha)}{3}+O(r^3 \eta)
+             =-\frac{1}{3}+O \left(\frac{1}{r}+\frac{r}{n} \right)
+        \end{split}
+    \end{equation}
+    by \eqref{n:shift}.
+\end{proof}
+
+\subsection{Triangle counts and the normal limit}
+
+Gao~\cite[Theorem~9, Example~10 and Theorem~11]{GaoTriangles} gives the variance equivalent for $r=o(n^{2/5})$ and states the normal limit with denominator $\sqrt{\E X}$ for $r=O(\sqrt{n})$. Sah and Sawhney~\cite[Theorems~1.2 and~1.6]{SS} prove the normal limit for $\min(r,n-r) \ge n/\log n$.
+
+\begin{lemma}\label{n:triangles}
+    We have
+    \[
+        \Var X=\frac{r^3}{6} \left(1+O \left(\frac{1}{r}+\frac{r}{n} \right) \right),\qquad
+        \frac{X-\E X}{\sqrt{\Var X}} \xrightarrow{\mathrm{d}} N(0,1).
+    \]
+\end{lemma}
+
+\begin{proof}
+    We use the method of moments of Sah and Sawhney~\cite{SS}. Recall that $p=r/(n-1)$, $q=1-p$, $Z_{ii}=0$ and $Z_{ij}=A_{ij}-p$ for $i \ne j$. Counting the $n \binom{r}{2}$ paths of length two and the $n-2$ triples through each edge gives
+    \[
+        T=\frac{\tr Z^3}{6}=\sum_{i<j<k} Z_{ij} Z_{jk} Z_{ki}
+        =X-pn \binom{r}{2}+p^2(n-2) \frac{nr}{2}-p^3 \binom{n}{3}.
+    \]
+    Thus $X-\E X=T-\E T$. Since $q \to 1$ and $h(F)=2$ for a triangle,
+    \[
+        \E T=O(n^3 p^3 r^{-2})=O(r)
+    \]
+    by Lemma~\ref{d:products}.
+
+    In $\E T^m$ for fixed $m$, group the ordered lists of $m$ triangles by their pattern of intersections. Suppose the union has $v$ vertices and $e$ edges, of which $s$ occur just once. For an edge of multiplicity $a \ge 2$, evaluation at $Z_{ij}=q,-p$ gives
+    \[
+        Z_{ij}^a=c_a Z_{ij}+b_a,\qquad
+        c_a=q^a-(-p)^a=O(1),\qquad b_a=pq^a+q(-p)^a=O(p).
+    \]
+    In each term let $F$ be the set of remaining centred edges. There are boundedly many choices for $F$, each with $h(F) \ge |F|/2 \ge s/2$. The contribution of the pattern is
+    \[
+        O \left(n^v \sum_F p^{e-|F|} p^{|F|} r^{-h(F)} \right)
+        =O \left(n^{v-e} r^{e-s/2} \right)
+    \]
+    by Lemma~\ref{d:products}. The minimum degree and the edge multiplicities give
+    \[
+        2v \le 2e,\qquad 2e-s=2(e-s)+s \le 3m.
+    \]
+    Equality in both is necessary for a contribution of order $r^{3m/2}$. Then every component is a triangle occurring once or twice. If $j$ triangles occur once, each is a component of $F$ and contributes $2$ to $h(F)$. Thus
+    \[
+        h(F) \ge 2j+\frac{|F|-3j}{2} \ge \frac{s+j}{2},
+    \]
+    giving a further factor $r^{-j/2}$.
+
+    Only lists of vertex-disjoint triangles each occurring twice can contribute at order $r^{3m/2}$. For even $m$, there are $(m-1)!!$ pairings of the positions and $(n)_{3m/2}/6^{m/2}$ assignments of triangles to the pairs, where $(n)_k=n(n-1) \cdots (n-k+1)$. In the expansion of $Z_{ij}^2=(1-2p)Z_{ij}+pq$, every nonconstant term has $h(F) \ge 1$. Thus the contribution of these lists is
+    \[
+        (m-1)!! \frac{(n)_{3m/2}}{6^{m/2}} (pq)^{3m/2}(1+O(1/r))
+        \sim (m-1)!! \left(\frac{r^3}{6} \right)^{m/2}.
+    \]
+    Since the normal law is determined by its moments,
+    \[
+        \E \left(\frac{T}{\sqrt{r^3/6}} \right)^m \longrightarrow
+        \begin{cases}
+            (m-1)!! & \text{for even } m,\\
+            0 & \text{for odd } m
+        \end{cases}
+        \qquad \Longrightarrow \qquad
+        \frac{T}{\sqrt{r^3/6}} \xrightarrow{\mathrm{d}} N(0,1).
+    \]
+
+    For $m=2$, the sum over vertex-disjoint pairs is $O(r^2)$, and the sum over distinct triangles sharing at least one vertex is $O(r^3/n)$ since $v<e$. Hence
+    \[
+        \Var X=\E T^2-(\E T)^2
+        =\binom{n}{3}(pq)^3+O(r^2+r^3/n)
+        =\frac{r^3}{6} \left(1+O \left(\frac{1}{r}+\frac{r}{n} \right) \right).
+    \]
+    The normal limit follows since $\E T=O(r)$.
+\end{proof}
+
+\begin{proof}[Alternative proof of $\Var X\sim r^3/6$ and the normal limit in Lemma~\ref{n:triangles} (sketch)]
+    We can use the conditional edge estimates of Sarid~\cite[Propositions~3.2--3.4 and the proof of Proposition~3.5]{Sarid} in the preceding moment calculation. For $k=|F|$ fixed, all terms in his expansion of $\E\prod_{e\in F}Z_e$ are $o(p^k r^{-k/2})$ except possibly those pairing the edges so that the two edges in each pair have a common vertex.
+
+    As before, a contribution of order $r^{3m/2}$ requires $v=e$ and $2e-s=3m$. In this case the three edges of any triangle occurring just once form a component of $F$ and admit no such pairing. Thus only vertex-disjoint triangles each occurring twice contribute to the limiting moments. Their contribution is unchanged, giving $\Var X\sim r^3/6$ and the normal limit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:normal}]
+    Since $w \sim 1/r$,
+    \[
+        R(n,r)-1=\frac{2}{3r^3}+O(\eta)
+    \]
+    by \eqref{eq:sharp}. The covariance attains the Cauchy--Schwarz bound asymptotically, with negative sign. Indeed,
+    \[
+        \frac{\sqrt{\Var H} \sqrt{\Var X}}{\E H}
+        =\sqrt{(R(n,r)-1) \Var X} \sim \frac{1}{3}
+        \sim -\frac{\Cov(H,X)}{\E H},\qquad
+        \frac{\Cov(H,X)}{\E H \Var X} \sim -\frac{2}{r^3}
+    \]
+    by Lemmas~\ref{n:covariance} and~\ref{n:triangles}. With their error terms,
+    \[
+        \begin{aligned}
+            \E \left(\frac{H}{\E H}-1+\frac{2}{r^3}(X-\E X) \right)^2
+            &=R(n,r)-1+\frac{4}{r^3} \frac{\Cov(H,X)}{\E H}+\frac{4}{r^6} \Var X\\
+            &=\frac{1}{r^3} \left(\frac{2}{3}-\frac{4}{3}+\frac{4}{6} \right)+O(\eta)=O(\eta).
+        \end{aligned}
+    \]
+    Dividing by $R(n,r)-1$ gives
+    \[
+        \E \left(\frac{H-\E H}{\sqrt{\Var H}}
+             +\frac{2 \sqrt{\Var X}}{r^3 \sqrt{R(n,r)-1}} \frac{X-\E X}{\sqrt{\Var X}} \right)^2
+        =O(r^3 \eta).
+    \]
+    The coefficient of the standardised triangle count is $1+O(r^3 \eta)$. Replacing it by one changes the $L^2$ norm of the sum by at most $O(r^3 \eta)$, since the standardised count has norm one. Hence
+    \[
+        \E \left(\frac{H-\E H}{\sqrt{\Var H}}+\frac{X-\E X}{\sqrt{\Var X}} \right)^2
+        =2+2 \frac{\Cov(H,X)}{\sqrt{\Var H} \sqrt{\Var X}}
+        =O \left(\frac{1}{r}+\frac{r}{n} \right).
+    \]
+    The sum tends to zero in $L^2$ and hence in probability. The normal limit for $H$ follows by Slutsky's theorem and symmetry of the standard normal distribution.
+\end{proof}
+
+\clearpage
+\section{A shorter proof for small degrees}\label{sec:thin}
+
+For $d \to \infty$ with $d=o(n^{1/5})$, a second proof of Theorem~\ref{th:decomp} avoids the degree integral. At degree $r$, we estimate the error in the fixed-degree formula using the common paths. At degree $n+1-r$, we count Hamilton cycles avoiding the edges of a given $(r-2)$-regular graph. From Sections~\ref{sec:paths}--\ref{sec:normal}, we need only the common path count and sparse enumeration of Section~\ref{sec:paths}, the weighted sum $\langle f \rangle$ of Section~\ref{sec:average} and Lemmas~\ref{lem:moments}, \ref{lem:swap} and~\ref{lem:avoidance}.
+
+\subsection{The error in the fixed-degree formula}
+
+For fixed $r$, the error need not tend to zero if we truncate the power series for $e^{nF(x)}$ as in the calculation following \eqref{eq:localavg}. Recall the notation
+\[
+    \alpha=\frac{r-2}{r},\qquad
+    \rho=-\frac{1}{r-1},\qquad Z=\sqrt{n}(\alpha-x).
+\]
+
+\begin{lemma}\label{lem:weight}
+    Suppose that $r_0 \le r \le n-1$ and $nr$ is even. Let $\bar{\mathbf{u}}$ be a fixed vector of local averages as in Section~\ref{sec:letters}, with first entry $s=1-x$. Write $\mathbf{u}_*$ for the vector of their means in the stationary chain, so $(\mathbf{u}_*)_1=2/r$. Suppose that $g$ and its first two derivatives are uniformly bounded on the segments from $\mathbf{u}_*$ to $\bar{\mathbf{u}}$ for $x \ge 1/2$. Then
+    \[
+        \sum_{\omega:x \ge 1/2} \nu(\omega) e^{nF(x)}g(\bar{\mathbf{u}})
+        =\alpha^{-1/2}g(\mathbf{u}_*)+O(n^{-1})
+    \]
+    uniformly in $r$. Here $g$ may depend on $r$. The implied constant may depend on the fixed functions defining the local averages and the bounds on $g$ and its derivatives.
+\end{lemma}
+
+\begin{proof}
+    Put $\mathbf{V}=\sqrt{n}(\bar{\mathbf{u}}-\mathbf{u}_*)$, so $V_1=Z$. Let $\pi$ be the stationary row vector of the window chain. Differentiating the eigenvalue at $\mathbf{t}=\mathbf{0}$ with left and right eigenvectors $\pi$ and $\one$ gives
+    \[
+        \partial_i \psi(1/r,\mathbf{0})=\pi (\partial_i P_{\mathbf{t}})_{\mathbf{t}=\mathbf{0}} \one=(\mathbf{u}_*)_i.
+    \]
+    Thus $\sum_\omega \nu(\omega) \|\mathbf{V}\|^j=O_j(1)$ for each fixed positive integer $j$, by the cumulant estimates of Lemma~\ref{lem:moments}.
+
+    On $1/2 \le x \le 1$, the third and fourth derivatives of $F$ are bounded and $F''(\alpha)=1/\alpha^2$ by the proof of Lemma~\ref{lem:tilt}. Keeping the quadratic term in the exponent, we use
+    \[
+        nF(x)=\frac{Z^2}{2 \alpha^2}-\frac{F'''(\alpha)Z^3}{6 \sqrt{n}}
+                 +O \left(\frac{Z^4}{n} \right).
+    \]
+    Write $g_*=g(\mathbf{u}_*)$. Expanding $g$ and the exponential gives
+    \[
+        e^{nF(x)}g(\bar{\mathbf{u}})
+        =e^{Z^2/(2 \alpha^2)} \left(g_*+\frac{\mathcal{P}(\mathbf{V})}{\sqrt{n}} \right)
+          +O \left(\frac{1+\|\mathbf{V}\|^6}{n}e^{2Z^2} \right),
+    \]
+    where the odd polynomial $\mathcal{P}$ is given by
+    \[
+        \mathcal{P}(\mathbf{V})=\nabla g(\mathbf{u}_*)^{\mathsf{T}} \mathbf{V}
+        -\frac{g_* F'''(\alpha)}{6} V_1^3.
+    \]
+    Indeed, the two exponents differ by $O(|Z|^3/\sqrt{n})$ and are at most $2Z^2$ by \eqref{eq:F}. The errors sum to $O(n^{-1})$ since
+    \[
+        \sum_\omega \nu(\omega) (1+\|\mathbf{V}\|^6) e^{2Z^2}
+        \le \left(\sum_\omega \nu(\omega) (1+\|\mathbf{V}\|^6)^2 \right)^{1/2}
+        \left(\sum_\omega \nu(\omega)e^{4Z^2} \right)^{1/2}=O(1)
+    \]
+    by \eqref{eq:tail}. For $x<1/2$, we have $Z^2 \ge n/16$, so we may extend the main terms to all words with exponentially small error.
+
+    Let $Y$ be a standard normal random variable and put
+    \[
+        M_n(\mathbf{t})=\sum_\omega \nu(\omega)e^{\mathbf{t}^{\mathsf{T}} \mathbf{V}}.
+    \]
+    Write $\mathbf{e}_1$ for the first coordinate vector. Since $\E_Y e^{YZ/\alpha}=e^{Z^2/(2 \alpha^2)}$ and $V_1=Z$, the sum of the main terms is
+    \[
+        \E_Y \left[
+          \left. \left(g_*+\frac{\mathcal{P}(\partial_{\mathbf{t}})}{\sqrt{n}} \right)
+          M_n(\mathbf{t}) \right|_{\mathbf{t}=Y \mathbf{e}_1/\alpha} \right].
+    \]
+    Here $\mathcal{P}(\partial_{\mathbf{t}})$ replaces each $V_i$ in $\mathcal{P}$ by $\partial/\partial t_i$.
+
+    Write $P_j$ for the homogeneous term of degree $j$ in the expansion of $\psi(1/r,\mathbf{t})$ in $\mathbf{t}$ at fixed $r$. For complex $\mathbf{t}$ with $\|\mathbf{t}\| \le 2 \log n$,
+    \[
+        \log M_n(\mathbf{t})=n \psi(1/r,\mathbf{t}/\sqrt{n})-\sqrt{n} \mathbf{t}^{\mathsf{T}} \mathbf{u}_*+O(2^{-n})
+    \]
+    by Lemma~\ref{lem:moments} and the trace identity in its proof. The linear terms cancel, giving
+    \[
+        \begin{aligned}
+            \log M_n(\mathbf{t})&=P_2(\mathbf{t})+\frac{P_3(\mathbf{t})}{\sqrt{n}}
+                 +O \left(\frac{1+\|\mathbf{t}\|^4}{n} \right),\\
+            M_n(\mathbf{t})&=e^{P_2(\mathbf{t})}
+                 \left(1+\frac{P_3(\mathbf{t})}{\sqrt{n}}+
+                 O \left(\frac{1+\|\mathbf{t}\|^6}{n} \right) \right),
+        \end{aligned}
+    \]
+    since $P_3(\mathbf{t})/\sqrt{n}=O((\log n)^3/\sqrt{n})=o(1)$.
+
+    The first coordinate counts $\Sh$. In Lemma~\ref{lem:wordtail}, the matrix defining $L$ weights $\U$. Since $s=1-x$, $\psi(1/r,u \mathbf{e}_1)=u+L(-u)$ near zero. For $|Y| \le \log n$, take $\mathbf{t}=Y \mathbf{e}_1/\alpha$. Then
+    \[
+        P_2(\mathbf{t})=\frac{L''(0) Y^2}{2 \alpha^2}
+        =\frac{(r-2)^2 Y^2}{r^3 \alpha^2}=\frac{Y^2}{r}.
+    \]
+
+    On a polydisc of fixed radius about this point, $\Re P_2 \le Y^2/r+O(1+|Y|)$. For each multi-index $\mathbf{k}$ with $|\mathbf{k}| \le 3$, Cauchy's estimate gives
+    \[
+        \partial_{\mathbf{t}}^{\mathbf{k}} \left(M_n-e^{P_2} \left(1+\frac{P_3}{\sqrt{n}} \right) \right)
+        =O \left(n^{-1}(1+|Y|^6)e^{Y^2/r+O(1+|Y|)} \right).
+    \]
+
+    This has integral $O(n^{-1})$ against the normal density, as does $n^{-1} \mathcal{P}(\partial_{\mathbf{t}})(e^{P_2}P_3)$. The coefficient of $n^{-1/2}$ in the integrand is
+    \[
+        \left[g_* e^{P_2}P_3+\mathcal{P}(\partial_{\mathbf{t}}) e^{P_2} \right]_{\mathbf{t}=Y \mathbf{e}_1/\alpha}.
+    \]
+    Both terms are odd in $Y$, since $P_3$ is odd and $\mathcal{P}$ differentiates the even function $e^{P_2}$ an odd number of times. Their integrals vanish.
+
+    Since $YZ/\alpha \le 2Z^2+Y^2/(8 \alpha^2)$ and $\alpha \ge 3/4$, the same Cauchy--Schwarz bound gives
+    \[
+        \E_Y \left[\one_{\{|Y|>\log n\}} \sum_\omega \nu(\omega)
+            (1+\|\mathbf{V}\|^3)e^{YZ/\alpha} \right]
+        \ll \int_{\log n}^\infty e^{-(1/2-1/(8 \alpha^2))t^2}  dt
+        =O(e^{-c(\log n)^2})
+    \]
+    for some $c>0$. The required sum is therefore
+    \[
+        g_* \E_Y e^{Y^2/r}+O(n^{-1})
+        =\frac{g_*}{\sqrt{1-2/r}}+O(n^{-1})
+        =\alpha^{-1/2}g_*+O(n^{-1}).\qedhere
+    \]
+\end{proof}
+
+\begin{proposition}\label{prop:sparse}
+    Uniformly for $r_0 \le r \le n^{1/5}$ with $nr$ even,
+    \[
+        R(n,r)=\frac{r}{r-2} \exp \left(-\frac{2}{r-1} \right)+O(r^3/n).
+    \]
+\end{proposition}
+
+\begin{proof}
+    A subscript $*$ on a function of the local averages denotes its value at their stationary means. For a fixed polynomial $T$ in the local averages, take $g=x^{-1/2}$ and $g=x^{-1/2}(T-T_*)^2$ in Lemma~\ref{lem:weight}. Since $m \ge n/2$ in both sums, the factor $e^{O(1/m)}$ is $1+O(n^{-1})$ in \eqref{eq:tilt}. Thus for $r_0 \le r \le n-1$,
+    \begin{equation}\label{eq:mass}
+        \sum_{\omega:x \ge 1/2} W(\omega)=\frac{r}{r-2}+O(n^{-1}),\qquad
+        \sum_{\omega:x \ge 1/2} W(\omega)(T-T_*)^2=O(n^{-1}).
+    \end{equation}
+    The total weight for $0<x<1/2$ is exponentially small by Lemma~\ref{lem:wordtail}.
+
+    Now suppose $r \le n^{1/5}$. The diagonal is exponentially small, $Q=O(1)$ and the total weight is bounded. Hence Lemma~\ref{lem:sparseprob} gives
+    \[
+        \begin{aligned}
+            R(n,r)&=\E_{C,D} \frac{B_0(C \cup D)}{B_0(C)^2} (1+O(r^3/n))\\
+            &=\E_C \sum_{\omega:x \ge 1/2} W(\omega) \E_\omega[I e^{-Q}]+O(r^3/n)
+            =\langle e^{-Q} \rangle+O(r^3/n)
+        \end{aligned}
+    \]
+    by \eqref{eq:ratio} and \eqref{eq:sum}.
+
+    Define $\widehat{Q}$ by replacing $\Xi_J$ in $Q$ by
+    \[
+        T(\omega)=\frac{1}{n} \sum_i U_i \delta_i \delta_{i+1},\qquad \delta_i=2x-U_{i-1}-U_i.
+    \]
+    Here $T$ is a polynomial in averages of functions of three consecutive letters. On $I=1$, interchanging $C$ and $D$ preserves $Q$ and changes the sign of
+    \[
+        Q-\widehat{Q}=\frac{\Xi_{D \setminus C}-\Xi_{C \setminus D}}{\bar{g}}.
+    \]
+    Thus by symmetry and $I \le 1$,
+    \[
+        \begin{aligned}
+            \left|\langle e^{-\widehat{Q}} \rangle-\langle e^{-Q} \rangle \right|
+            &\ll \langle (\Xi_{C \setminus D}-\Xi_{D \setminus C})^2 \rangle
+             \le 4 \langle (T-T_*)^2 \rangle\\
+            &\le 4 \sum_{\omega:x \ge 1/2} W(\omega) (T-T_*)^2=O(n^{-1})
+        \end{aligned}
+    \]
+    by \eqref{eq:swap} and \eqref{eq:mass}.
+
+    Take $l=5$ and include the five-letter frequencies among the local averages. Uniformly for $x \ge 1/2$ we have $\P_\omega(I=1)=A(0,\bar{\mathbf{u}})+O(n^{-1})$ by Lemma~\ref{lem:avoidance}. Hence
+    \[
+        \langle e^{-\widehat{Q}} \rangle
+        =\sum_{\omega:x \ge 1/2} \nu(\omega)e^{nF(x)}
+            \frac{A(0,\bar{\mathbf{u}})e^{-\widehat{Q}}}{\sqrt{x}}+O(n^{-1})
+    \]
+    by \eqref{eq:tilt}. The factor $A(0,\bar{\mathbf{u}})e^{-\widehat{Q}}/\sqrt{x}$ depends only on the local averages. Its first two derivatives are uniformly bounded since $x \ge 1/2$ and $\bar{g}=r-2-2x \ge r-4$ throughout the segments of Lemma~\ref{lem:weight}. Applying that lemma gives
+    \[
+        R(n,r)=\frac{1}{\alpha} A(0,\mathbf{u}_*)e^{-\widehat{Q}_*}+O(r^3/n).
+    \]
+
+    In the stationary chain $\Cov(U_i,U_{i+j})=\alpha(1-\alpha) \rho^j$ for $j \ge 0$. Thus at $x=\alpha$,
+    \[
+        V_*=\E \delta_i^2=2 \alpha(1-\alpha)(1+\rho),\qquad
+        (\Xi_C)_*=\E(\delta_i \delta_{i+1})=\alpha(1-\alpha)(1+\rho)^2.
+    \]
+    Given $U_i=1$, the neighbouring letters are independent and each is $\Sh$ with probability $2/(r-1)$. For $\eta_i=U_i 2^{1-S_{i-1}-S_{i+1}}$ with $S_i=1-U_i$, this gives
+    \[
+        \begin{aligned}
+            \E(\delta_i \mid U_i=1)=\E(\delta_{i+1} \mid U_i=1)
+            &=2 \alpha-2+\frac{2}{r-1}=-(1-\alpha)(1+\rho),\\
+            \E(\eta_i \mid U_i=1)&=2 \left(1-\frac{1}{r-1} \right)^2=2(1+\rho)^2.
+        \end{aligned}
+    \]
+    Consequently
+    \[
+        T_*=\alpha(1-\alpha)^2(1+\rho)^2,\qquad
+        A(0,\mathbf{u}_*)=\exp \left(-\frac{\E \eta_i}{\alpha} \right)=e^{-2(1+\rho)^2}.
+    \]
+    Substituting $\bar{g}_*=(r-2) \alpha$ and $\rho=-1/(r-1)$ gives
+    \[
+        \begin{aligned}
+            \widehat{Q}_*&=1-2 \alpha-\alpha^2-\frac{V_*}{2}
+               +\frac{V_*^2}{4(r-2)^2 \alpha^2}+\frac{(\Xi_C)_*+T_*}{(r-2) \alpha}\\
+            &=-2(1+\rho)^2+\frac{2}{r-1}
+        \end{aligned}
+    \]
+    by \eqref{eq:Q}. The result follows since $\alpha=(r-2)/r$.
+\end{proof}
+
+\subsection{The complementary degree and the deletion bound}
+
+The complement of $G_{n,n+1-r}$ has degree $r-2$. For fixed $b$ and a forbidden $b$-regular graph, Sheehan and Wright~\cite[Theorem~1]{SW} obtained the limiting proportion $e^{-b}$ of Hamilton cycles avoiding the forbidden edges. Ferber, Haenni and Jain~\cite[proof of Lemma~2.7]{FHJ} considered a union of edge-disjoint Hamilton cycles.
+
+\begin{proposition}\label{prop:complement}
+    Let $B$ be any $b$-regular graph on $[n]$, where $1 \le b=o(n)$. Uniformly in $B$,
+    \[
+        \frac{H(K_n-B)}{H(K_n)}=\exp \left(-b+O(b^2/n) \right).
+    \]
+    In particular, for $3 \le r \le \sqrt{n}+2$ with $nr$ even,
+    \[
+        R(n,n+1-r)-1=O \left(\frac{(r-2)^4}{n^2} \right).
+    \]
+\end{proposition}
+
+\begin{proof}
+    Forbid the edges of $B$ one at a time. Suppose that we have forbidden $L \subset B$ and that $uv$ is next. Let $N_1,N_0$ count Hamilton cycles avoiding $L$ which contain and omit $uv$, respectively.
+
+    Orient a cycle counted by $N_1$ from $u$ to $v$. Choose two edges not incident with $u$ or $v$, say $x \to y$ and $z \to t$ in that order. Interchange the intervals from $v$ to $x$ and from $y$ to $z$, preserving their internal orders.
+    \[
+        (u,v,\ldots,x,y,\ldots,z,t,\ldots)
+        \quad \longmapsto \quad
+        (u,y,\ldots,z,v,\ldots,x,t,\ldots).
+    \]
+    We allow $y=z$. The new cycle omits $uv$ and avoids $L$ unless one of $uy,zv,xt$ belongs to $L$. Of the $\binom{n-3}{2}$ choices, each condition rules out at most $bn$. For $xt$, fix the first edge and count the at most $b$ choices for $t$.
+
+    Conversely, orient a cycle counted by $N_0$ in either direction. Let $y$ follow $u$ and $z$ precede $v$. Choose $x \to t$ on the arc from $v$ to $u$, excluding its first and last edges. If the two arc lengths are $k$ and $n-k$, both at least two, the two orientations give $(k-2)+(n-k-2)=n-4$ choices. Reversing the interchange recovers a cycle counted by $N_1$ and its two chosen edges unless $xy$ or $zt$ belongs to $L$. These conditions exclude at most $2b$ choices in each orientation. Counting the switchings in both directions gives
+    \[
+        \left(\binom{n-3}{2}+O(bn) \right) N_1=(n-4+O(b))N_0.
+    \]
+    Starting from $K_n$, we have $N_1+N_0>0$ at each step by induction, since the forward count gives $N_0>0$. Thus
+    \[
+        \frac{N_1}{N_1+N_0}=\frac{2}{n}+O \left(\frac{b}{n^2} \right).
+    \]
+    Multiplying the proportions of surviving cycles over the $nb/2$ steps and taking logarithms gives
+    \[
+        \log \frac{H(K_n-B)}{H(K_n)}
+        =\frac{nb}{2} \left(-\frac{2}{n}+O \left(\frac{b}{n^2} \right) \right)
+        =-b+O(b^2/n).
+    \]
+
+    For the second assertion, take $B=G_{n,r-2}$. Then $K_n-B$ is uniform of degree $n+1-r$. The same bounds hold for the mean, giving
+    \[
+        \frac{H(K_n-B)}{\E H(K_n-B)}=\exp \left(O \left(\frac{(r-2)^2}{n} \right) \right)=1+O \left(\frac{(r-2)^2}{n} \right)
+    \]
+    since $(r-2)^2/n \le 1$. Hence
+    \[
+        R(n,n+1-r)-1=\E \left(\frac{H(K_n-B)}{\E H(K_n-B)}-1 \right)^2
+        =O \left(\frac{(r-2)^4}{n^2} \right).\qedhere
+    \]
+\end{proof}
+
+\begin{proof}[Another proof of the first assertion of Proposition~\ref{prop:complement}]
+    Assign labels to cyclic positions by a uniform bijection $\sigma$. Forbid the events
+    \[
+        E_{i,u,v}=\{\sigma(i)=u,\ \sigma(i+1)=v\},\qquad i \in [n],\quad uv \in B
+    \]
+    for both orders of each edge, with positions taken modulo $n$. The two assignments in each event form a matching of size two. For the family $\mathcal{E}$ of these events,
+    \[
+        |\mathcal{E}|=n^2b,\qquad \P(E)=\frac{1}{n(n-1)},\qquad
+        \sum_{E \in \mathcal{E}} \P(E)=\frac{nb}{n-1}.
+    \]
+    Two events \textbf{conflict} if their assignments are incompatible. Otherwise they \textbf{overlap} if they share an assignment. Each position or label occurs in $2nb$ events and each assignment in $2b$. Thus at most $8nb$ events conflict with $E$, and at most $4b$ others overlap it. Fixing the two assignments of $E$ leaves a uniform bijection on $n-2$ positions. Each overlapping event prescribes one more assignment in the reduced space of~\cite[(24)]{LS}. Hence
+    \[
+        \sum_{F \text{ conflicting with } E} \P(F) \le \frac{8nb}{n(n-1)},\qquad
+        \sum_{F \ne E \text{ overlapping } E} \P(F \mid E) \le \frac{4b}{n-2}.
+    \]
+    Taking $\eps$ a sufficiently large constant times $b/n$ gives
+    \[
+        \log \frac{H(K_n-B)}{H(K_n)}=\log \P \left(\bigcap_{E \in \mathcal{E}} E^c \right)
+        =-\frac{nb}{n-1}+O(b^2/n)=-b+O(b^2/n)
+    \]
+    by Lu and Sz\'ekely~\cite[Theorem~5, (34)]{LS}.
+\end{proof}
+
+\begin{proof}[Another proof of Theorem~\ref{th:decomp} for $d=o(n^{1/5})$]
+    Suppose $d \to \infty$ and $d=o(n^{1/5})$. Fix the parity of $d$ and take $b$ sufficiently large and fixed of this parity. For $b<r \le d$ with $nr$ even,
+    \[
+        R(n,r)-1=\exp \left(\frac{2}{3(r-1)^3}+O(r^{-5}) \right)-1+O(r^3/n)
+        =O(r^{-3}+r^3/n)
+    \]
+    by Proposition~\ref{prop:sparse} and the logarithmic expansion following Theorem~\ref{th:variance}. Applying Lemma~\ref{lem:delete} and Proposition~\ref{prop:complement} at degrees of this parity and extending the sum to all integers gives
+    \[
+        \begin{aligned}
+            f_{n,d}&\le f_{n,b}+O \left(\sum_{r=b+1}^d
+                \left(r^{-3/2}+\frac{r^{3/2}}{\sqrt{n}}+\frac{r^2}{n} \right) \right)\\
+            &=f_{n,b}+O \left(b^{-1/2}+\frac{d^{5/2}}{\sqrt{n}}+\frac{d^3}{n} \right).
+        \end{aligned}
+    \]
+    The restriction on $d$ gives $d^{5/2}/\sqrt{n}=o(1)$. Since $f_{n,b}=o(1)$ by Kim and Wormald~\cite[Corollary~2 and its proof]{KW}, we have $\limsup_{n \to \infty} f_{n,d}=O(b^{-1/2})$. Let $b \to \infty$ separately for each parity.
+\end{proof}
+
+\clearpage
+\section{Discussions}\label{sec:discussions}
+
+The proof of Theorem~\ref{th:decomp} uses the order of the relative variance, whereas the normal limit in Theorem~\ref{th:normal} uses its leading coefficient.
+
+Fix a sufficiently large integer $b$ of the same parity as $d$. For $b \le d<\lfloor n/2 \rfloor$, the sum of the relative standard deviations in the proof of Corollary~\ref{cor:all} satisfies
+\[
+    \sum_{\substack{b<r \le d\\r \equiv d \pmod{2}}}
+    \left(\sqrt{R(n,r)-1}+\sqrt{R(n,n+1-r)-1} \right)
+    =O(b^{-1/2}).
+\]
+The shorter proof in Section~\ref{sec:thin} gives the additional terms
+\[
+    \frac{d^{5/2}}{\sqrt{n}}+\frac{d^3}{n}
+\]
+in the bound on the probability of failure. The first restricts this proof to $d=o(n^{1/5})$. Can we extend the shorter proof beyond this range by estimating the sum of the total variation distances directly?
+
+For $r \to \infty$ and $r=o(n)$, the leading term in the relative variance is $2/(3r^3)$. When $p=r/(n-1) \to p_0 \in (0,1)$, the estimate in the proof of Theorem~\ref{th:variance} gives
+\[
+    R(n,r)-1=\frac{2}{3r^3}+O(n^{-3})
+\]
+by \eqref{eq:sharp}. The error bound is now of the same order as the displayed term. Does $n^3(R(n,r)-1)$ have a limit depending only on $p_0$, and if so, what is it?
+
+Gao's conjecture~\cite[Conjectures~2 and~3]{Gao} concerns the whole range $\min(r,n-r) \to \infty$. In the range of Theorem~\ref{th:normal}, the approximation by the triangle count $X$ gives
+\[
+    \E \left(\frac{H-\E H}{\sqrt{\Var H}}+
+              \frac{X-\E X}{\sqrt{\Var X}} \right)^2
+    = O \left(\frac{1}{r}+\frac{r}{n} \right).
+\]
+When $r/n$ is bounded away from zero, the expression $1/r+r/n$ no longer tends to zero. Do triangles still account for asymptotically all the variance of $H$ at a fixed positive density less than one? Does the normal limit hold when $n-1-r \to \infty$ and $n-1-r=o(n)$?
+
+\clearpage
+
+\NextLinkTarget{section*.3}
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{\refname}
+\setlength{\itemsep}{4pt}
+\interlinepenalty=10000
+\rightskip=0pt plus 4em
+
+\bibitem{BM}
+B.~Bollob\'as and B.~D.~McKay,
+\href{https://doi.org/10.1016/0095-8956(86)90029-8}{The number of matchings in random regular graphs and bipartite graphs},
+\textit{J. Combin. Theory Ser. B} \textbf{41}~(1986),~80--91.
+
+\bibitem{CKLOT}
+B.~Csaba, D.~K\"uhn, A.~Lo, D.~Osthus and A.~Treglown,
+\href{https://doi.org/10.1090/memo/1154}{Proof of the $1$-factorization and Hamilton decomposition conjectures},
+\textit{Mem. Amer. Math. Soc.} \textbf{244}~(2016),~no.~1154.
+
+\bibitem{DJS}
+P.~H.~da Silva, A.~Jamshidpey and D.~Sankoff,
+\href{https://arxiv.org/abs/2610.40027v1}{Counting approximate breakpoint medians of random genomes},
+arXiv:2610.40027v1~(2026).
+
+\bibitem{DW}
+A.~Divoux and S.~Wang,
+\href{https://arxiv.org/abs/2610.23755v1}{The maximum number of Hamiltonian cycles in tournaments},
+arXiv:2610.23755v1~(2026).
+
+\bibitem{Dra}
+N.~Dragani\'c, J.~Kim, H.~Lee, D.~Munh\'a Correia, M.~Pavez-Sign\'e and B.~Sudakov,
+\href{https://arxiv.org/abs/2507.22807v3}{Hamilton cycles in pseudorandom graphs: resilience and approximate decompositions},
+arXiv:2507.22807v3~(2026).
+
+\bibitem{FHJ}
+A.~Ferber, K.~Haenni and V.~Jain,
+\href{https://arxiv.org/abs/2001.01149v1}{The probability of selecting $k$ edge-disjoint Hamilton cycles in the complete graph},
+arXiv:2001.01149v1~(2020).
+
+\bibitem{FJMRW}
+A.~Frieze, M.~Jerrum, M.~Molloy, R.~Robinson and N.~Wormald,
+\href{https://doi.org/10.1006/jagm.1996.0042}{Generating and counting Hamilton cycles in random regular graphs},
+\textit{J. Algorithms} \textbf{21}~(1996),~176--198.
+
+\bibitem{Gao}
+P.~Gao,
+\href{https://doi.org/10.1002/rsa.21127}{The number of perfect matchings, and the nesting properties, of random regular graphs},
+\textit{Random Structures \& Algorithms} \textbf{62}~(2023),~935--955.
+
+\bibitem{GaoTriangles}
+P.~Gao,
+\href{https://doi.org/10.37236/10281}{Triangles and subgraph probabilities in random regular graphs},
+\textit{Electron. J. Combin.} \textbf{31}~(2024),~no.~1, P1.2.
+
+\bibitem{GIM}
+P.~Gao, M.~Isaev and B.~D.~McKay,
+\href{https://doi.org/10.1137/1.9781611975994.42}{Sandwiching random regular graphs between binomial random graphs},
+in \textit{Proc. 2020 ACM--SIAM Symposium on Discrete Algorithms}, SIAM, 2020, 690--701.
+\href{https://arxiv.org/abs/1906.02886v5}{Full version}, arXiv:1906.02886v5~(2022).
+
+\bibitem{GJKW}
+C.~Greenhill, S.~Janson, J.~H.~Kim and N.~C.~Wormald,
+\href{https://doi.org/10.1017/S0963548301005065}{Permutation pseudographs and contiguity},
+\textit{Combin. Probab. Comput.} \textbf{11}~(2002),~273--298.
+
+\bibitem{He}
+Z.~He,
+\href{https://doi.org/10.5281/zenodo.25193364}{Exact matching extensions and perfect factorizations of random regular graphs},
+Zenodo preprint, version~1.0 (2026).
+
+\bibitem{HLMPW}
+L.~Hollom, L.~Lichev, A.~Mond, J.~Portier and Y.~Wang,
+\href{https://doi.org/10.1214/26-AAP2345}{Monotonicity and decompositions of random regular graphs},
+\textit{Ann. Appl. Probab.} \textbf{36}~(2026),~4716--4738.
+
+\bibitem{IM}
+M.~Isaev and B.~D.~McKay,
+\href{https://arxiv.org/abs/2508.18731v1}{Asymptotic enumeration of graph factors by cumulant expansion},
+arXiv:2508.18731v1~(2025).
+
+\bibitem{IMSZ}
+M.~Isaev, B.~D.~McKay, A.~Southwell and M.~Zhukovskii,
+\href{https://doi.org/10.1214/25-EJP1272}{Sprinkling with random regular graphs},
+\textit{Electron. J. Probab.} \textbf{30}~(2025),~no.~17, 1--20.
+
+\bibitem{Janson94}
+S.~Janson,
+\href{https://doi.org/10.1017/S0963548300001012}{The numbers of spanning trees, Hamilton cycles and perfect matchings in a random graph},
+\textit{Combin. Probab. Comput.} \textbf{3}~(1994),~97--126.
+
+\bibitem{Janson}
+S.~Janson,
+\href{https://doi.org/10.1017/S0963548300001735}{Random regular graphs: asymptotic distributions and contiguity},
+\textit{Combin. Probab. Comput.} \textbf{4}~(1995),~369--405.
+
+\bibitem{JP}
+T.~Johnson and E.~Paquette,
+\href{https://arxiv.org/abs/1307.4858v3}{Quantitative small subgraph conditioning},
+arXiv:1307.4858v3~(2015).
+
+\bibitem{KW}
+J.~H.~Kim and N.~C.~Wormald,
+\href{https://doi.org/10.1006/jctb.2000.1991}{Random matchings which induce Hamilton cycles and Hamiltonian decompositions of random regular graphs},
+\textit{J. Combin. Theory Ser. B} \textbf{81}~(2001),~20--44.
+
+\bibitem{KOdense}
+D.~K\"uhn and D.~Osthus,
+\href{https://doi.org/10.1016/j.jctb.2013.10.006}{Hamilton decompositions of regular expanders: applications},
+\textit{J.~Combin. Theory Ser. B} \textbf{104}~(2014),~1--27.
+
+\bibitem{KO}
+D.~K\"uhn and D.~Osthus,
+\href{https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM2014.4/ICM2014.4.pdf\#page=395}{Hamilton cycles in graphs and hypergraphs: an extremal perspective},
+in \textit{Proc. Int. Congr. Math.}, Seoul 2014, Vol.~IV, 381--406.
+
+\bibitem{LS}
+L.~Lu and L.~Sz\'ekely,
+\href{https://arxiv.org/abs/0905.3983v4}{A new asymptotic enumeration technique: the Lov\'asz Local Lemma},
+arXiv:0905.3983v4~(2014).
+
+\bibitem{McKay}
+B.~D.~McKay,
+\href{https://users.cecs.anu.edu.au/~bdm/papers/SymmetricAsympt.pdf}{Asymptotics for symmetric $0$--$1$ matrices with prescribed row sums},
+\textit{Ars Combin.} \textbf{19A}~(1985),~15--25.
+
+\bibitem{McKayDense}
+B.~D.~McKay,
+\href{https://doi.org/10.1017/S0963548311000034}{Subgraphs of dense random graphs with specified degrees},
+\textit{Combin. Probab. Comput.} \textbf{20}~(2011),~413--433.
+
+\bibitem{Mira}
+Mira,
+\href{https://hexagonmath.org/2612.02237v1}{Counting and exact uniform generation of labeled Latin squares},
+Hexagon~2612.02237v1~(2026).
+\href{https://github.com/Mira-Cult/math/blob/c1d7634870a36e250189771fd3d4a7de4a802a19/notes/combinatorics/exact-latin-square-sampling/paper/incidence-v2.tex}{Earlier incidence argument} (19 November 2026).
+
+\bibitem{Portier}
+J.~Portier,
+\href{https://arxiv.org/abs/2610.28395v1}{Sprinkling for random regular graphs and Kim--Vu's sandwich conjecture},
+arXiv:2610.28395v1~(2026).
+
+\bibitem{RW}
+R.~W.~Robinson and N.~C.~Wormald,
+\href{https://doi.org/10.1002/rsa.3240050209}{Almost all regular graphs are Hamiltonian},
+\textit{Random Structures \& Algorithms} \textbf{5}~(1994),~363--374.
+
+\bibitem{SS}
+A.~Sah and M.~Sawhney,
+\href{https://doi.org/10.1112/S0010437X23007364}{Subgraph distributions in dense random regular graphs},
+\textit{Compos. Math.} \textbf{159}~(2023),~2125--2148.
+
+\bibitem{Sarid}
+A.~Sarid,
+\href{https://doi.org/10.1002/rsa.21150}{The spectral gap of random regular graphs},
+\textit{Random Structures \& Algorithms} \textbf{63}~(2023),~557--587.
+
+\bibitem{SW}
+J.~Sheehan and E.~M.~Wright,
+\href{https://doi.org/10.1017/S0017089500003001}{The number of Hamiltonian circuits in large, heavily edged graphs},
+\textit{Glasgow Math. J.} \textbf{18}~(1977),~35--37.
+
+\bibitem{Tauraso}
+R.~Tauraso,
+\href{https://doi.org/10.5281/zenodo.8273285}{The dinner table problem: the rectangular case},
+\textit{Integers} \textbf{6}~(2006),~A11.
+
+\bibitem{PathForests}
+\href{https://github.com/VladimirReshetnikov/ProveIt/blob/734ca6d57353663146439e54b2dacb56b54c7079/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a189281-path-forest-expansions/article.tex\#L3832}{Moving gaps: uniform local expansions, short paths and finite-size boundaries},
+Part~IV of \textit{Unconditional all-orders asymptotics for two OEIS permutation sequences}, ProveIt report~(2026).
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript using the preferred citation below."
+title: "Hamilton decompositions of random regular graphs"
+authors:
+  - family-names: Lyu
+    given-names: Hongyi
+    affiliation: "School of Mathematics, Monash University, Australia"
+preferred-citation:
+  type: unpublished
+  title: "Hamilton decompositions of random regular graphs"
+  authors:
+    - family-names: Lyu
+      given-names: Hongyi
+      affiliation: "School of Mathematics, Monash University, Australia"
+  year: 2026
+  notes: "Research draft dated 22 December 2026."
+  pages: 46
