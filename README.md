@@ -1,6 +1,11 @@
 # Hamilton decompositions of random regular graphs
 
-**Hongyi Lyu** · School of Mathematics, Monash University, Australia  
+**Hongyi Lyu**  
+School of Mathematics  
+Monash University  
+Clayton, VIC, Australia  
+[`hongyi.lyu1@monash.edu`](mailto:hongyi.lyu1@monash.edu)
+
 Research draft dated 22 December 2026 · [Read the paper (PDF, 46 pages)](Hamilton.pdf)
 
 ## Main results

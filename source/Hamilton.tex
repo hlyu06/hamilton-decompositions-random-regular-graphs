@@ -40,24 +40,40 @@
 \clubpenalty=10000
 \raggedbottom
 \title{Hamilton decompositions of random regular graphs}
-\author{Hongyi Lyu\thanks{%
-    I made extensive use of AI tools, including ChatGPT and OpenAI Codex, in this research. They contributed to mathematical exploration, the development of ideas and proofs, and the preparation and revision of the manuscript. I take responsibility for the content of this paper.}\\
-    School of Mathematics\\
-    Monash University\\
-    Clayton VIC 3800\\
-    Australia\\
-    {\normalsize\hypersetup{urlcolor=black}\href{mailto:hongyi.lyu1@monash.edu}{hongyi.lyu1@monash.edu}}}
-\date{}
+\author{Hongyi Lyu}
+\date{22 December 2026}
+\newcommand{\authormark}{\textsuperscript{\normalfont\textasteriskcentered}}
+\newcommand{\authornote}{The author made extensive use of AI tools, including ChatGPT and OpenAI Codex, in this research. They contributed to mathematical exploration, the development of ideas and proofs, and the preparation and revision of the manuscript. The author takes responsibility for the content of this paper.}
 
 \makeatletter
+\let\bodyfootnoterule\footnoterule
+\renewcommand{\footnoterule}{%
+    \ifnum\value{page}=1
+        \kern-.4pt\hrule width 5pc\kern11pt\kern-\footnotesep
+    \else
+        \bodyfootnoterule
+    \fi}
 \renewcommand{\@maketitle}{%
     \begingroup
     \centering
+    \vspace*{6pt}
     {\huge\@title\par}
-    \vspace{1.05em}
-    {\Large\renewcommand{\arraystretch}{0.92}\begin{tabular}[t]{@{}c@{}}\@author\end{tabular}\par}
+    \vspace{5pt}
+    {\normalsize\baselineskip=13pt\bfseries\@author\authormark\par}
+    \vspace{2pt}
+    \normalfont\footnotesize
+    School of Mathematics\\
+    Monash University\\
+    Clayton, VIC, Australia\par
+    \hypersetup{hidelinks}%
+    \href{mailto:hongyi.lyu1@monash.edu}{\texttt{hongyi.lyu1@monash.edu}}\par
     \endgroup
-    \vspace{0.65em}}
+    \begingroup
+    \long\def\@makefntext##1{\parindent=12pt\indent##1}%
+    \footnotetext[0]{\textit{Date}: \@date.\par
+        \authormark\,\authornote}%
+    \endgroup
+    \vspace{1.2em}}
 \makeatother
 
 \begin{document}
